@@ -87,6 +87,7 @@ label.l{display:block;font-weight:600;margin:12px 0 4px}
 .mrow b{font-size:18px}
 .mrow select{max-width:none}
 @media(max-width:520px){.mrow{grid-template-columns:minmax(0,1fr)}}
+.credit{font-style:italic;color:var(--mut);margin:4px 0 12px}
 .mhelp{color:var(--mut);margin:10px 0 8px}
 .mlist,.mopts{display:grid;gap:8px;margin-bottom:14px}
 .mopts{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
@@ -286,6 +287,7 @@ footer summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;d
 
 <footer class="band">
   <div class="in">
+    <p class="credit">Realizzato con la collaborazione di Francesco Giallaurino e Emanuele Santamaria della IV F</p>
     <details id="doc">
       <summary>Area docente</summary>
       <p>Inserite il PIN per vedere soluzioni e azzerare la partita su questo dispositivo.</p>
@@ -1127,7 +1129,7 @@ function check(){
 }
 function fillLv(sel){const s=$('#sb').value,[a,b]=LVR[s],u=Math.min(b,Math.max(prog[s]||a,a)),c=Math.max(a,Math.min(sel||u,u));$('#lv').innerHTML=[1,2,3,4,5].filter(n=>n>=a&&n<=b).map(n=>`<option value="${n}" ${n>u?'disabled':''} ${n==c?'selected':''}>Livello ${n} · classe ${n}ª${n>u?' (bloccato)':''}</option>`).join('')}
 function startCard(){
-  $('#ovc').innerHTML=`<h2>Officina chiusa</h2><p>La porta dell'officina si è bloccata: risolvete i sette enigmi, ricostruite il codice e uscite. Ogni materia ha i livelli delle classi in cui si studia: biennio 1–2, triennio 3–5, le altre dalla 1ª alla 5ª. Si parte dal primo livello: ogni volta che uscite affrontate la prova arcade «Fuga alla macchinetta» e, se la superate, si sblocca il livello successivo. Ogni partita ha quesiti nuovi.</p>
+  $('#ovc').innerHTML=`<h2>Officina chiusa</h2><p class="credit">Realizzato con la collaborazione di Francesco Giallaurino e Emanuele Santamaria della IV F</p><p>La porta dell'officina si è bloccata: risolvete i sette enigmi, ricostruite il codice e uscite. Ogni materia ha i livelli delle classi in cui si studia: biennio 1–2, triennio 3–5, le altre dalla 1ª alla 5ª. Si parte dal primo livello: ogni volta che uscite affrontate la prova arcade «Fuga alla macchinetta» e, se la superate, si sblocca il livello successivo. Ogni partita ha quesiti nuovi.</p>
   <label class="l" for="sb">Materia</label><select id="sb" style="max-width:none">${[...new Set(SUBJ.map(s=>s[3]))].map(g=>`<optgroup label="${g}">${SUBJ.filter(s=>s[3]==g).map(([k,n,,,a,b])=>`<option value="${k}" ${k==st.sub?'selected':''}>${n}${a==b?'':` (${a}ª–${b}ª)`}</option>`).join('')}</optgroup>`).join('')}</select>
   <label class="l" for="lv">Livello</label><select id="lv" style="max-width:none"></select>
   <label class="l" for="team">Nome della squadra</label><input type="text" id="team" maxlength="24" autocomplete="off" placeholder="es. Squadra Tornio" value="${esc(st.team)}">
