@@ -34,6 +34,8 @@ h2{font:700 clamp(24px,3vw,30px)/1.1 Saira,sans-serif}
 .stat span{display:block;font-size:13px;font-weight:600}
 .stat b{font-size:26px;line-height:1.1}
 .stat b.late{color:var(--red)}
+.newb{align-self:center;background:#141719;color:var(--yel);border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.newb:active{transform:scale(.96)}
 .code{display:flex;gap:5px}
 .slot{width:38px;text-align:center}
 .slot small{display:block;font-size:13px;font-weight:700}
@@ -148,6 +150,7 @@ footer summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;d
       <div class="stat"><span>Tempo</span><b id="tm">--:--</b></div>
       <div class="stat"><span>Aiuti</span><b id="ah">0</b></div>
       <div class="stat"><span>Errori</span><b id="er">0</b></div>
+      <button class="newb" id="newh">Nuova partita</button>
     </div>
     <div class="code" id="code" aria-label="Codice della porta"></div>
   </div>
@@ -1121,6 +1124,13 @@ function win(){
   $('#ovc').innerHTML=`<h2>Porta aperta!</h2><p>La squadra <b>${esc(st.team||'senza nome')}</b> è uscita dall'officina${left>=0?' in tempo':' oltre il tempo limite'}.</p><div class="res"><div><b>${mmss(t)}</b><span>tempo con penalità</span></div><div><b>${st.err}</b><span>errori</span></div><div><b>${Object.keys(st.hint).length}</b><span>aiuti</span></div></div><p>${SUBN[st.sub]} · livello ${st.lvl} superato. ${nx?`<b>Livello ${st.lvl+1} sbloccato.</b>`:'<b>Avete completato il livello più alto!</b>'}</p><div class="acts">${nx?`<button class="btn" id="nextl">Gioca il livello ${st.lvl+1}</button>`:''}<button class="btn alt" id="arcb">${nx0?'Rigioca la prova arcade':'Prova arcade bonus'}</button><button class="btn alt" id="closeov">Rivedi le postazioni</button><button class="btn alt" id="newg">Nuova partita</button></div>`;
   $('#ov').hidden=false;
 }
+function askNew(resume){
+  $('#ov .card').classList.remove('wide');
+  const n=ST.filter(s=>st.solved[s.id]).length,info=`${SUBN[st.sub]} · livello ${st.lvl}${st.team?` · squadra <b>${esc(st.team)}</b>`:''} · enigmi risolti ${n} di 7`;
+  $('#ovc').innerHTML=resume?`<h2>Partita in corso</h2><p>Su questo dispositivo c'è una partita non finita:</p><p>${info}.</p><p>Volete iniziarne una nuova o continuare quella?</p><div class="acts"><button class="btn" id="newg">Nuova partita</button><button class="btn alt" id="closeov">Continua la partita</button></div>`
+  :`<h2>Nuova partita?</h2><p>La partita in corso (${info}) verrà chiusa e i quesiti cambieranno. I livelli sbloccati restano.</p><div class="acts"><button class="btn" id="newg">Sì, nuova partita</button><button class="btn alt" id="closeov">Annulla</button></div>`;
+  $('#ov').hidden=false;$('#newg').focus();
+}
 function begin(sub,lvl){const t=st.team,d=st.dur;st=fresh(sub,lvl);st.team=t;st.dur=d;st.t0=Date.now();save();$('#ov').hidden=true;all()}
 function reset(){const s=st.sub,l=st.lvl,t=st.team,d=st.dur;st=fresh(s,l);st.team=t;st.dur=d;save();all();startCard()}
 function solTable(){return`<p>Soluzioni della partita in corso su questo dispositivo (${SUBN[st.sub]}, livello ${st.lvl}). Con una nuova partita i quesiti cambiano.</p><div class="scroll"><table class="sol"><thead><tr><th>Postazione</th><th>Soluzione</th><th>Cifra</th></tr></thead><tbody>${ST.map(s=>`<tr><td>${s.n}. ${s.name}<br><small>${s.mat}</small></td><td>${whyOf(s)}</td><td><b>${s.d}</b></td></tr>`).join('')}<tr><td>Porta</td><td>Codice completo</td><td><b>${CODE}</b></td></tr></tbody></table></div><p style="margin-top:12px">Livelli sbloccati su questo dispositivo: ${SUBJ.map(s=>`${s[2]} ${prog[s[0]]}`).join(' · ')}.</p><div class="acts"><button class="btn alt" id="unl">Sblocca tutti i livelli</button><button class="btn alt" id="rst">Nuova partita con nuovi quesiti</button></div>`}
@@ -1138,6 +1148,7 @@ document.addEventListener('click',e=>{
   if(t.id=='arcb')return ARC.open(st.lvl,()=>{if(st.lvl<LVR[st.sub][1]&&(prog[st.sub]||1)<st.lvl+1){prog[st.sub]=st.lvl+1;saveP()}win()},()=>win());
   if(t.id=='closeov'){$('#ov').hidden=true;return}
   if(t.id=='newg')return reset();
+  if(t.id=='newh'){ARC.stop();return st.t0&&!st.done?askNew(false):reset()}
   if(t.id=='pinb'){$('#docx').innerHTML=$('#pin').value.trim().toLowerCase()=='officina'?solTable():'<p>PIN non corretto.</p>';return}
   if(t.id=='unl'){prog=Object.fromEntries(SUBJ.map(s=>[s[0],s[5]]));saveP();t.textContent='Tutti i livelli sono sbloccati';t.disabled=true;return}
   if(t.id=='rst'){if(t.dataset.c){$('#docx').innerHTML='';$('#pin').value='';$('#doc').open=false;reset()}else{t.dataset.c=1;t.textContent='Confermate: nuova partita'}return}
@@ -1286,7 +1297,7 @@ const ok=d=>d&&d.t0&&LVR[d.sub]&&d.lvl>=LVR[d.sub][0]&&d.lvl<=LVR[d.sub][1]&&d.p
 const boot=d=>{
   try{const p=d&&d.prog||JSON.parse(localStorage.getItem(KP));if(p)for(const k in LVR)if(p[k])prog[k]=Math.max(LVR[k][0],Math.min(LVR[k][1],+p[k]||0))}catch(e){}
   if(ok(d)){const{prog:_,...rest}=d;st=Object.assign(fresh(d.sub,d.lvl),rest)}else try{const s=JSON.parse(localStorage.getItem(K));if(ok(s))st=Object.assign(fresh(s.sub,s.lvl),s)}catch(e){}
-  all();if(!st.t0)startCard();else if(st.done)win();
+  all();if(!st.t0)startCard();else if(st.done)win();else askNew(true);
   setInterval(tick,1000);
 };
 window.claude?.hot?.snapshot?.(()=>({...st,prog}));
