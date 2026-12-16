@@ -1,7 +1,7 @@
 // Service worker di «Officina chiusa».
 // Quando pubblicate una nuova versione dell'app, cambiate il numero qui sotto:
 // i telefoni scaricheranno i file aggiornati alla prossima apertura.
-const VERSIONE = 'officina-v3';
+const VERSIONE = 'officina-v5';
 const FONT = 'officina-font';
 const FILE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
@@ -9,9 +9,10 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(FILE)).then(() => self.skipWaiting()));
 });
 
+// Cancella solo le vecchie copie di questa app: altre app sullo stesso sito restano intatte.
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(k => Promise.all(k.filter(n => n !== VERSIONE && n !== FONT).map(n => caches.delete(n))))
+    .then(k => Promise.all(k.filter(n => n.startsWith('officina-') && n !== VERSIONE && n !== FONT).map(n => caches.delete(n))))
     .then(() => self.clients.claim()));
 });
 

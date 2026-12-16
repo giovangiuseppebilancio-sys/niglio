@@ -87,6 +87,16 @@ label.l{display:block;font-weight:600;margin:12px 0 4px}
 .mrow b{font-size:18px}
 .mrow select{max-width:none}
 @media(max-width:520px){.mrow{grid-template-columns:minmax(0,1fr)}}
+.mhelp{color:var(--mut);margin:10px 0 8px}
+.mlist,.mopts{display:grid;gap:8px;margin-bottom:14px}
+.mopts{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.mpair,.mopt{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--line);border-radius:8px;background:none;color:inherit;font:inherit;line-height:1.3;text-align:left;cursor:pointer}
+.mpair i,.mopt i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);font-style:normal;font-weight:700;font-size:14px}
+.mpair span{display:grid;gap:2px}.mpair b{font-size:17px}.mpair small{color:var(--mut);font-size:15px}
+.mpair.set small{color:var(--ink)}.mpair.set i{background:var(--ink);color:#fff}
+.mpair.on{border-color:var(--ink);background:var(--sel)}
+.mopt.used{border-style:dashed}.mopt.used i{background:var(--ink);color:#fff}.mopt:not(.used) i{border-style:dashed;opacity:.5}
+.mopt:active,.mpair:active{transform:scale(.98)}
 .ohm svg{max-width:340px;width:100%;height:auto;display:block;margin:0 auto 8px}
 .two{display:flex;flex-wrap:wrap;gap:0 20px}
 .two div{flex:1 1 160px}
@@ -1045,6 +1055,14 @@ const byId=id=>ST.find(s=>s.id==id);
 /* ---------- vista e verifica generiche ---------- */
 const chips=(nm_,type,opts)=>`<div class="chips">${opts.map((t,i)=>`<label class="chip"><input type="${type}" name="${nm_}" value="${i}">${t}</label>`).join('')}</div>`;
 const lotoList=s=>s.o.map((v,i)=>`<li><em>${i+1}.</em><span>${s.st[v]}</span><button data-mv="-1" data-i="${i}" aria-label="Sposta su" ${i==0?'disabled':''}>↑</button><button data-mv="1" data-i="${i}" aria-label="Sposta giù" ${i==s.o.length-1?'disabled':''}>↓</button></li>`).join('');
+let mAct=-1;
+const mRows=q=>q.l.map((l,k)=>`<button class="mpair${q.sel[k]>=0?' set':''}${k==mAct?' on':''}" data-ml="${k}" aria-pressed="${k==mAct}"><i>${k+1}</i><span><b>${l}</b><small>${q.sel[k]>=0?'→ '+q.r[q.sel[k]]:'Toccate per scegliere la risposta'}</small></span></button>`).join('');
+const mOpts=q=>q.r.map((r,j)=>{const k=q.sel.indexOf(j);return`<button class="mopt${k>=0?' used':''}" data-mr="${j}"><i>${k>=0?k+1:''}</i><span>${r}</span></button>`}).join('');
+const mFor=q=>mAct>=0?`Risposta per <b>${mAct+1}. ${q.l[mAct]}</b>:`:(q.sel.includes(-1)?'Toccate un elemento qui sopra.':'Tutto abbinato: premete «Verifica».');
+function mDraw(){const q=P(st.open);$('#mlist').innerHTML=mRows(q);$('#mopts').innerHTML=mOpts(q);$('#mfor').innerHTML=mFor(q)}
+function mPick(j){const q=P(st.open);if(mAct<0)mAct=q.sel.indexOf(-1);if(mAct<0)return;
+  if(q.sel[mAct]===j)q.sel[mAct]=-1;else{const o=q.sel.indexOf(j);if(o>=0)q.sel[o]=-1;q.sel[mAct]=j}
+  const n=q.sel.length;let nx=-1;for(let d=1;d<=n;d++){const k=(mAct+d)%n;if(q.sel[k]<0){nx=k;break}}mAct=nx;save();mDraw()}
 function view(s){
   let h=`<p>${s.q}</p>`;if(s.box)h+=`<p><span class="f">${s.box}</span></p>`;if(s.svg)h+=s.svg;
   if(s.t=='num'){if(s.ch)h+=`<p style="margin:10px 0 6px"><b>1.</b> Scegliete l'equazione che descrive il problema</p>${chips('eqc','radio',s.ch.o)}`;
@@ -1052,7 +1070,7 @@ function view(s){
   else if(s.t=='cal')h+=`<div class="zoom"><span>Ingrandimento</span>${[1,2,3].map(z=>`<button data-z="${z}" class="${z==zoom?'on':''}" aria-pressed="${z==zoom}">×${z}</button>`).join('')}</div><div class="scroll cal" id="calbox">${calSvg(s)}</div><label class="l" for="n0">Misura letta in mm</label><input type="text" id="n0" inputmode="decimal" autocomplete="off" placeholder="es. 12,45">`;
   else if(s.t=='mc')h+=s.it.map((it,k)=>`<p style="margin:14px 0 6px"><b>${s.it.length>1?k+1+'. ':''}${it.q}</b></p>${chips('m'+k,'radio',it.o)}`).join('');
   else if(s.t=='sel')h+=chips('sel','checkbox',s.o.map(x=>x[0]));
-  else if(s.t=='match')h+=s.l.map((l,k)=>`<div class="mrow"><b>${l}</b><select id="mt-${k}" aria-label="Abbinamento per ${esc(l)}"><option value="">Scegliete…</option>${s.r.map((r,j)=>`<option value="${j}">${r}</option>`).join('')}</select></div>`).join('');
+  else if(s.t=='match'){const q=P(s.id);if(!q.sel||q.sel.length!=q.l.length)q.sel=q.l.map(()=>-1);mAct=q.sel.indexOf(-1);h+=`<p class="mhelp">Toccate un elemento, poi la risposta che gli corrisponde. Per cambiare, toccate di nuovo l'elemento.</p><div class="mlist" id="mlist">${mRows(q)}</div><p class="l" id="mfor" role="status">${mFor(q)}</p><div class="mopts" id="mopts">${mOpts(q)}</div>`}
   else if(s.t=='order')h+=`<ol class="loto" id="lotol">${lotoList(s)}</ol>`;
   return h;
 }
@@ -1071,7 +1089,7 @@ function verify(s){
   if(s.t=='mc'){const ch=s.it.map((it,k)=>{const r=$(`input[name=m${k}]:checked`);return r?+r.value:-1});if(ch.includes(-1))return'Rispondete a tutte le domande.';const c=s.it.filter((it,k)=>ch[k]==it.a).length;if(c==s.it.length)return true;
     if(s.it.length==1)return s.it[0].m?s.it[0].m[ch[0]]:'Risposta sbagliata.';return`${c} risposte su ${s.it.length} sono corrette.`}
   if(s.t=='sel'){const c=$$('input[name=sel]:checked').map(i=>+i.value),bad=c.find(i=>!s.o[i][1]);if(bad!==undefined)return`${s.o[bad][0]}: no, ${s.o[bad][2]}.`;const m=s.o.filter((x,i)=>x[1]&&!c.includes(i)).length;return m?`Manca ancora ${m==1?'un elemento':m+' elementi'} da selezionare.`:true}
-  if(s.t=='match'){const c=s.a.filter((a,k)=>{const v=$('#mt-'+k).value;return v!==''&&+v==a}).length;return c==s.l.length||`${c} abbinamenti su ${s.l.length} sono corretti.`}
+  if(s.t=='match'){const sel=s.sel||[];if(sel.length<s.l.length||sel.includes(-1))return'Abbinate tutti gli elementi.';const c=s.a.filter((a,k)=>sel[k]===a).length;return c==s.l.length||`${c} abbinamenti su ${s.l.length} sono corretti.`}
   if(s.t=='order'){const c=s.o.filter((v,i)=>v==i).length;return c==s.o.length||(c==1?`Solo 1 passaggio su ${s.o.length} è al posto giusto.`:`${c} passaggi su ${s.o.length} sono al posto giusto.`)}
 }
 const whyOf=s=>s.t=='cal'?`Lo zero del nonio è tra ${s.I} e ${s.I+1} mm; coincide la tacca ${s.k}: ${s.k} × ${N(s.sv)} = ${N(+(s.k*s.sv).toFixed(2))} mm. Misura: ${N(+(s.I+s.sv*s.k).toFixed(2))} mm.`:s.why;
@@ -1139,6 +1157,8 @@ document.addEventListener('change',e=>{if(e.target.id=='sb')fillLv()});
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-s]');if(!t)return;
   if(t.dataset.s!==undefined&&!t.dataset.mv)return open(t.dataset.s);
+  if(t.dataset.ml!==undefined){mAct=+t.dataset.ml;mDraw();return}
+  if(t.dataset.mr!==undefined)return mPick(+t.dataset.mr);
   if(t.id=='go')return check();
   if(t.id=='hint'){st.hint[st.open]=true;save();head();panel();return}
   if(t.dataset.z){zoom=+t.dataset.z;const box=$('#calbox'),c=box.scrollLeft/box.scrollWidth;box.innerHTML=calSvg(P(st.open));box.scrollLeft=c*box.scrollWidth;$$('[data-z]').forEach(b=>{b.classList.toggle('on',b==t);b.setAttribute('aria-pressed',b==t)});return}
@@ -1153,6 +1173,7 @@ document.addEventListener('click',e=>{
   if(t.id=='unl'){prog=Object.fromEntries(SUBJ.map(s=>[s[0],s[5]]));saveP();t.textContent='Tutti i livelli sono sbloccati';t.disabled=true;return}
   if(t.id=='rst'){if(t.dataset.c){$('#docx').innerHTML='';$('#pin').value='';$('#doc').open=false;reset()}else{t.dataset.c=1;t.textContent='Confermate: nuova partita'}return}
 });
+document.addEventListener('focusin',e=>{const f=e.target;if(innerWidth<1000&&f.matches&&f.matches('#panel input[type=text]'))setTimeout(()=>{const l=f.closest('div')||f;l.scrollIntoView({block:'center',behavior:'smooth'})},350)});
 document.addEventListener('keydown',e=>{
   if((e.key=='Enter'||e.key==' ')&&e.target.classList&&e.target.classList.contains('hit')){e.preventDefault();open(e.target.dataset.s)}
   if(e.key=='Enter'&&e.target.matches('#panel input[type=text]')){e.preventDefault();check()}
