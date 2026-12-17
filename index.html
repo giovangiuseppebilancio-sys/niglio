@@ -87,6 +87,54 @@ label.l{display:block;font-weight:600;margin:12px 0 4px}
 .mrow b{font-size:18px}
 .mrow select{max-width:none}
 @media(max-width:520px){.mrow{grid-template-columns:minmax(0,1fr)}}
+.gl{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline dotted 2px;text-underline-offset:3px;cursor:help;border-radius:3px}
+.gl::after{content:"?";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--yel);color:#141719;font-size:11px;font-weight:700;vertical-align:2px;text-decoration:none}
+.gl:hover,.gl:focus-visible{background:var(--sel)}
+.gltip{font-size:15px;color:var(--mut);margin:0 0 8px}
+.gltip span{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--yel);color:#141719;font-size:11px;font-weight:700}
+#glo{position:fixed;inset:0;background:rgba(10,12,13,.6);display:grid;place-items:center;padding:16px;z-index:12;overflow:auto}
+#glo[hidden]{display:none}
+#glo .card{max-width:460px}
+.glk{color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.rip{border:2px solid var(--yel);border-radius:10px;padding:14px 16px;margin:4px 0 0;background:var(--bg)}
+.rip h3{margin:0 0 8px;font-size:19px}
+.rip p{margin:0 0 10px}
+.gld{margin:0 0 10px;display:grid;gap:6px}
+.gld dt{font-weight:700}
+.gld dd{margin:0 0 4px}
+.pracb{border-left:6px solid var(--yel);background:var(--sel);padding:10px 14px;border-radius:0 6px 6px 0;margin-bottom:12px}
+.pok{border-left:6px solid var(--ok);background:var(--bg);padding:10px 14px;border-radius:0 6px 6px 0;margin-bottom:12px}
+.tools{position:fixed;right:16px;bottom:16px;z-index:7;display:none;gap:8px}
+@media(min-width:820px),(hover:hover) and (pointer:fine){.tools{display:flex}}
+.tbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.tbtn svg{width:20px;height:20px}
+.tbtn[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.fl{position:fixed;z-index:7;background:var(--panel);color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden}
+.fl[hidden]{display:none}
+.fl.top{box-shadow:0 12px 36px rgba(0,0,0,.38)}
+.flh{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;background:repeating-linear-gradient(-45deg,#141719 0 10px,#24292b 10px 20px);color:#fff;cursor:move;user-select:none;touch-action:none}
+.flh small{opacity:.75;font-size:13px;flex:1}
+.flx{width:36px;height:36px;border:0;border-radius:6px;background:var(--yel);color:#141719;font-size:22px;font-weight:700;line-height:1;cursor:pointer}
+.padbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;border-bottom:2px solid var(--line)}
+.padbar button{min-height:34px;padding:0 10px;border:2px solid var(--line);border-radius:6px;background:none;cursor:pointer;font-size:15px}
+.padbar button.on{border-color:var(--ink);background:var(--sel)}
+.pcol{display:grid;place-items:center;min-width:36px}
+.pcol i{display:block;width:18px;height:18px;border-radius:50%}
+.padbar .sep{width:2px;height:24px;background:var(--line)}
+#pad{width:564px;max-width:calc(100vw - 24px)}
+#padc{display:block;width:100%;height:auto;aspect-ratio:560/380;background-color:#fff;background-image:linear-gradient(#dfe6ee 1px,transparent 1px),linear-gradient(90deg,#dfe6ee 1px,transparent 1px);background-size:20px 20px;cursor:crosshair;touch-action:none}
+#calc{width:300px}
+.cdisp{padding:10px 14px;background:var(--bg);text-align:right;border-bottom:2px solid var(--line)}
+.cexp{min-height:22px;color:var(--mut);font-size:16px;word-break:break-all}
+.cres{display:block;font:700 30px/1.2 inherit;word-break:break-all}
+.cres.err{color:var(--red);font-size:18px}
+.ckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px}
+.ckeys button{min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--panel);font-size:18px;font-weight:700;cursor:pointer}
+.ckeys button:hover{border-color:var(--ink)}
+.ckeys .cop{background:var(--bg)}
+.ckeys .ceq{background:var(--yel);color:#141719;border-color:#141719}
+#cput{margin:0 10px 6px;width:calc(100% - 20px);font-size:15px}
+.cmsg{margin:0 12px 10px;font-size:14px;color:var(--mut);min-height:1em}
 .credit{font-style:italic;color:var(--mut);margin:4px 0 12px}
 .mhelp{color:var(--mut);margin:10px 0 8px}
 .mlist,.mopts{display:grid;gap:8px;margin-bottom:14px}
@@ -94,9 +142,9 @@ label.l{display:block;font-weight:600;margin:12px 0 4px}
 .mpair,.mopt{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--line);border-radius:8px;background:none;color:inherit;font:inherit;line-height:1.3;text-align:left;cursor:pointer}
 .mpair i,.mopt i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);font-style:normal;font-weight:700;font-size:14px}
 .mpair span{display:grid;gap:2px}.mpair b{font-size:17px}.mpair small{color:var(--mut);font-size:15px}
-.mpair.set small{color:var(--ink)}.mpair.set i{background:var(--ink);color:#fff}
+.mpair.set small{color:var(--ink)}.mpair.set i{background:var(--ink);color:var(--bg)}
 .mpair.on{border-color:var(--ink);background:var(--sel)}
-.mopt.used{border-style:dashed}.mopt.used i{background:var(--ink);color:#fff}.mopt:not(.used) i{border-style:dashed;opacity:.5}
+.mopt.used{border-style:dashed}.mopt.used i{background:var(--ink);color:var(--bg)}.mopt:not(.used) i{border-style:dashed;opacity:.5}
 .mopt:active,.mpair:active{transform:scale(.98)}
 .ohm svg{max-width:340px;width:100%;height:auto;display:block;margin:0 auto 8px}
 .two{display:flex;flex-wrap:wrap;gap:0 20px}
@@ -301,6 +349,40 @@ footer summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;d
 </footer>
 
 <div id="ov" hidden><div class="card"><div class="stripe"></div><div class="c" id="ovc"></div></div></div>
+<div id="glo" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="gloT"><div class="stripe"></div><div class="c"><small class="glk">Parola tecnica</small><h2 id="gloT"></h2><p id="gloD"></p><div class="acts"><button class="btn" id="gloX">Ho capito</button></div></div></div></div>
+<div id="tools" class="tools" role="toolbar" aria-label="Strumenti">
+  <button class="tbtn" id="tPad" aria-expanded="false" aria-controls="pad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z M14 7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Foglio</button>
+  <button class="tbtn" id="tCalc" aria-expanded="false" aria-controls="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2" stroke="currentColor" stroke-width="2"/></svg>Calcolatrice</button>
+</div>
+<section id="pad" class="fl" hidden aria-label="Foglio per gli appunti">
+  <header class="flh" data-drag="pad"><b>Foglio</b><small>trascinate da qui per spostarlo</small><button class="flx" data-close="pad" aria-label="Chiudi il foglio">×</button></header>
+  <div class="padbar">
+    <button class="pcol on" data-pc="#141719" aria-label="Penna nera" aria-pressed="true"><i style="background:#141719"></i></button>
+    <button class="pcol" data-pc="#1f5fbf" aria-label="Penna blu" aria-pressed="false"><i style="background:#1f5fbf"></i></button>
+    <button class="pcol" data-pc="#d7261e" aria-label="Penna rossa" aria-pressed="false"><i style="background:#d7261e"></i></button>
+    <button class="pcol" data-pc="eraser" aria-label="Gomma" aria-pressed="false">Gomma</button>
+    <span class="sep"></span>
+    <button class="pw on" data-pw="2" aria-pressed="true">Sottile</button>
+    <button class="pw" data-pw="5" aria-pressed="false">Spesso</button>
+    <span class="sep"></span>
+    <button id="padUndo">Annulla</button>
+    <button id="padClr">Cancella tutto</button>
+  </div>
+  <canvas id="padc" aria-label="Area per scrivere con il mouse"></canvas>
+</section>
+<section id="calc" class="fl" hidden aria-label="Calcolatrice">
+  <header class="flh" data-drag="calc"><b>Calcolatrice</b><small>potete usare anche la tastiera</small><button class="flx" data-close="calc" aria-label="Chiudi la calcolatrice">×</button></header>
+  <div class="cdisp"><div id="cexp" class="cexp"></div><output id="cres" class="cres" aria-live="polite">0</output></div>
+  <div class="ckeys">
+    <button data-ck="C" class="cop">C</button><button data-ck="(" class="cop">(</button><button data-ck=")" class="cop">)</button><button data-ck="BS" class="cop" aria-label="Cancella l'ultimo carattere">⌫</button><button data-ck="÷" class="cop">÷</button>
+    <button data-ck="7">7</button><button data-ck="8">8</button><button data-ck="9">9</button><button data-ck="×" class="cop">×</button><button data-ck="√(" class="cop" aria-label="Radice quadrata">√</button>
+    <button data-ck="4">4</button><button data-ck="5">5</button><button data-ck="6">6</button><button data-ck="−" class="cop">−</button><button data-ck="²" class="cop" aria-label="Al quadrato">x²</button>
+    <button data-ck="1">1</button><button data-ck="2">2</button><button data-ck="3">3</button><button data-ck="+" class="cop">+</button><button data-ck="%" class="cop" aria-label="Percento">%</button>
+    <button data-ck="0">0</button><button data-ck=",">,</button><button data-ck="π" class="cop" aria-label="Pi greco">π</button><button data-ck="^" class="cop" aria-label="Elevato a">xʸ</button><button data-ck="=" class="ceq">=</button>
+  </div>
+  <button id="cput" class="btn alt">Metti il risultato nella risposta</button>
+  <p id="cmsg" class="cmsg" role="status"></p>
+</section>
 
 <script>
 {
@@ -1045,8 +1127,8 @@ const BASE=[
  {id:'mat',n:5,name:'Magazzino materiali',hit:[618,146,112,192],b:[675,136]},
  {id:'ohm',n:6,name:'Quadro elettrico',hit:[742,150,70,188],b:[776,140]},
  {id:'loto',n:7,name:'Trapano in manutenzione',hit:[815,118,80,222],b:[855,128]}];
-const genAll=(sub,lv)=>{const as=sub=='tot'?shuf(Object.keys(GEN).filter(k=>GEN[k][lv])).slice(0,7):BASE.map(()=>sub);return Object.fromEntries(BASE.map((b,i)=>{const[lab,fn]=GEN[as[i]][lv][i],s=fn();s.mat=`${SHORT[as[i]]} · ${lab}`;s.d=R(0,9);return[b.id,s]}))};
-const fresh=(sub='lte',lvl=1)=>({sub,lvl,team:'',dur:45,t0:0,tEnd:0,solved:{},hint:{},err:0,open:null,done:false,p:genAll(sub,lvl)});
+const genAll=(sub,lv)=>{const as=sub=='tot'?shuf(Object.keys(GEN).filter(k=>GEN[k][lv])).slice(0,7):BASE.map(()=>sub);return Object.fromEntries(BASE.map((b,i)=>{const[lab,fn]=GEN[as[i]][lv][i],s=fn();s.mat=`${SHORT[as[i]]} · ${lab}`;s.d=R(0,9);s.g=[as[i],i];return[b.id,s]}))};
+const fresh=(sub='lte',lvl=1)=>({sub,lvl,team:'',dur:45,t0:0,tEnd:0,solved:{},hint:{},err:0,serr:{},prac:{},pdone:{},open:null,done:false,p:genAll(sub,lvl)});
 let st=fresh(),prog=Object.fromEntries(SUBJ.map(s=>[s[0],s[4]])),ST=[],CODE='';
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const saveP=()=>{try{localStorage.setItem(KP,JSON.stringify(prog))}catch(e){}};
@@ -1054,6 +1136,145 @@ const P=id=>st.p[id];
 const setLv=()=>{ST=BASE.map(b=>({...b,...P(b.id)}));CODE=ST.map(s=>s.d).join('');$('#lvl').textContent=`${SUBN[st.sub]} · Livello ${st.lvl} (classe ${st.lvl}ª)`};
 const byId=id=>ST.find(s=>s.id==id);
 
+/* ---------- glossario dei termini tecnici: [modello, voce, spiegazione] ---------- */
+const GLOSS=[
+['legge di Ohm','Legge di Ohm','Lega tensione, corrente e resistenza: V = R · I. Raddoppiando la tensione su un resistore, raddoppia la corrente che lo attraversa.'],
+['corrente alternata','Corrente alternata (AC)','Corrente che cambia verso molte volte al secondo. È quella delle prese di casa: 230 V a 50 Hz in Italia.'],
+['corrente continua','Corrente continua (DC)','Corrente che scorre sempre nello stesso verso, come quella di pile, batterie e alimentatori.'],
+['messa a terra','Messa a terra','Collegamento delle parti metalliche di un impianto al terreno: in caso di guasto la corrente si scarica a terra invece di attraversare chi tocca l\'apparecchio.'],
+['interruttor[ei] differenzial[ei]','Interruttore differenziale (salvavita)','Confronta la corrente che entra e quella che esce da un circuito: se una parte si disperde, per esempio attraverso una persona, apre il circuito in pochi millesimi di secondo.'],
+['magnetotermic[oi]','Interruttore magnetotermico','Protegge l\'impianto: apre il circuito quando la corrente è troppo alta per un sovraccarico (parte termica) o per un cortocircuito (parte magnetica).'],
+['cortocircuit[oi]','Cortocircuito','Collegamento diretto, quasi senza resistenza, tra due punti a tensione diversa. La corrente sale moltissimo e può causare incendi: lo interrompono fusibili e magnetotermici.'],
+['fusibil[ei]','Fusibile','Filo sottile in un involucro che fonde quando la corrente supera un certo valore, interrompendo il circuito. Una volta bruciato va sostituito.'],
+['resistor[ei]','Resistore','Componente che si oppone al passaggio della corrente. Il suo valore, la resistenza, si misura in ohm (Ω).'],
+['condensator[ei]','Condensatore','Componente formato da due armature separate da un isolante: accumula carica elettrica e la restituisce. La sua capacità si misura in farad (F).'],
+['trasformator[ei]','Trasformatore','Macchina elettrica che alza o abbassa una tensione alternata usando due avvolgimenti su un nucleo di ferro.'],
+['semiconduttor[ei]','Semiconduttore','Materiale, come il silicio, che conduce meno di un metallo e più di un isolante. Con i semiconduttori si costruiscono diodi, LED e transistor.'],
+['conduttor[ei]','Conduttore','Materiale che lascia passare facilmente la corrente, come rame e alluminio. Nei cavi il conduttore è il filo metallico interno.'],
+['isolant[ei]','Isolante','Materiale che non lascia passare la corrente, come plastica, gomma e vetro. Riveste i conduttori per proteggere le persone.'],
+['diod[oi]','Diodo','Componente a semiconduttore che lascia passare la corrente in un solo verso, come una valvola a senso unico.'],
+['transistor','Transistor','Componente a semiconduttore che funziona da interruttore o da amplificatore: una piccola corrente ne controlla una più grande.'],
+['relè','Relè','Interruttore comandato da un elettromagnete: un piccolo circuito di comando apre o chiude un circuito di potenza.'],
+['LED','LED','Diodo che emette luce quando è attraversato dalla corrente. Consuma molto meno delle lampadine tradizionali.'],
+['multimetr[oi]|tester','Multimetro (tester)','Strumento che misura tensione (voltmetro), corrente (amperometro) e resistenza (ohmmetro). La corrente si misura in serie, la tensione in parallelo.'],
+['in serie','Collegamento in serie','I componenti sono uno dopo l\'altro e sono attraversati dalla stessa corrente. Le resistenze in serie si sommano.'],
+['in parallelo','Collegamento in parallelo','I componenti sono collegati agli stessi due punti e hanno la stessa tensione. La corrente totale è la somma delle correnti nei rami.'],
+['tension[ei]','Tensione elettrica','In elettrotecnica: differenza di potenziale tra due punti, la «spinta» che fa muovere le cariche, in volt (V). In meccanica (tensione σ): forza interna al materiale divisa per la sezione, in MPa (N/mm²).'],
+['corrent[ei]','Corrente elettrica','Quantità di carica che attraversa un conduttore ogni secondo. Si misura in ampere (A).'],
+['resistenz[ae]','Resistenza elettrica','In elettrotecnica: opposizione di un materiale al passaggio della corrente, in ohm (Ω), con R = V / I. Nelle leve: la forza da vincere, cioè il carico, in newton.'],
+['potenza','Potenza','Energia trasferita in un secondo. Si misura in watt (W). In elettrotecnica P = V · I.'],
+['frequenz[ae]','Frequenza','Numero di ripetizioni di un fenomeno nell\'unità di tempo. Per onde e correnti alternate si misura in hertz (Hz, volte al secondo): la rete elettrica italiana è a 50 Hz. La frequenza cardiaca si conta in battiti al minuto.'],
+['ohm','Ohm (Ω)','Unità di misura della resistenza elettrica: 1 Ω è la resistenza che, con 1 V di tensione, lascia passare 1 A.'],
+['volt','Volt (V)','Unità di misura della tensione elettrica.'],
+['ampere','Ampere (A)','Unità di misura della corrente elettrica.'],
+['watt','Watt (W)','Unità di misura della potenza: 1 W = 1 joule al secondo. 1 kW = 1000 W.'],
+['kWh|kilowattora','Kilowattora (kWh)','Unità di energia usata nelle bollette: è l\'energia consumata da un apparecchio da 1 kW acceso per un\'ora.'],
+['PLC','PLC','Controllore logico programmabile: piccolo computer industriale che legge i sensori ed esegue un programma per comandare motori, valvole e altri attuatori.'],
+['sensor[ei]','Sensore','Dispositivo che misura una grandezza (posizione, temperatura, pressione…) e la trasforma in un segnale elettrico.'],
+['attuator[ei]','Attuatore','Dispositivo che trasforma un comando in un\'azione fisica, come un motore, un cilindro pneumatico o un\'elettrovalvola.'],
+['CNC','CNC','Controllo numerico computerizzato: la macchina utensile esegue i movimenti seguendo un programma (codice ISO, G-code) invece che le mani dell\'operatore.'],
+['CAD','CAD','Disegno assistito dal computer: programmi per disegnare e modellare pezzi in 2D e 3D al posto del disegno a mano.'],
+['tornitur[ae]','Tornitura','Lavorazione al tornio: il pezzo ruota e l\'utensile, che avanza, asporta il materiale in forma di truciolo.'],
+['tornio','Tornio','Macchina utensile in cui il pezzo, stretto nel mandrino, ruota mentre l\'utensile fermo asporta materiale. Si usa per pezzi cilindrici: alberi, perni, boccole.'],
+['fresatric[ei]','Fresatrice','Macchina utensile in cui ruota l\'utensile (la fresa) e il pezzo, fissato sulla tavola, avanza. Si usa per superfici piane, scanalature e cave.'],
+['fresatur[ae]','Fresatura','Lavorazione con la fresatrice: un utensile rotante a più taglienti asporta materiale dal pezzo.'],
+['fres[ae]','Fresa','Utensile rotante con più taglienti usato sulla fresatrice.'],
+['trapan[oi]','Trapano','Macchina che fa ruotare una punta per eseguire fori. Il pezzo va sempre bloccato in morsa, mai tenuto con le mani.'],
+['foratur[ae]','Foratura','Lavorazione che esegue un foro con una punta elicoidale montata sul trapano.'],
+['maschiatur[ae]','Maschiatura','Esecuzione di una filettatura interna in un foro con un utensile chiamato maschio.'],
+['mandrin[oi]','Mandrino','Organo rotante della macchina utensile che afferra e fa girare il pezzo (tornio) o l\'utensile (trapano, fresatrice).'],
+['macchin(?:a|e) utensil[ei]','Macchina utensile','Macchina che lavora i pezzi asportando materiale con un utensile: tornio, fresatrice, trapano, rettificatrice.'],
+['utensil[ei]','Utensile','Attrezzo con un tagliente che asporta materiale: punta, fresa, utensile da tornio, lima.'],
+['truciol[oi]','Truciolo','Materiale asportato dall\'utensile durante la lavorazione. È tagliente e caldo: si toglie con l\'apposito uncino, mai con le mani.'],
+['velocità di taglio','Velocità di taglio','Velocità con cui il tagliente scorre sul materiale, in metri al minuto. Dipende dal materiale da lavorare e da quello dell\'utensile.'],
+['avanzament[oi]','Avanzamento','Spostamento dell\'utensile ad ogni giro del pezzo o dell\'utensile, in millimetri al giro.'],
+['calibr[oi]','Calibro a corsoio','Strumento per misurare dimensioni esterne, interne e profondità. Con il nonio arriva a 0,1, 0,05 o 0,02 mm.'],
+['noni[o]','Nonio','Piccola scala scorrevole del calibro: la tacca che coincide con la scala fissa indica i decimi o i centesimi di millimetro.'],
+['micrometr[oi]','Micrometro','Strumento a vite micrometrica che misura con la precisione di un centesimo di millimetro (0,01 mm).'],
+['comparator[ei]','Comparatore','Strumento a quadrante che misura piccoli spostamenti, utile per controllare la planarità o l\'eccentricità di un pezzo.'],
+['goniometr[oi]','Goniometro','Strumento per misurare gli angoli.'],
+['truschin[oi]','Truschino','Attrezzo da tracciatura con una punta regolabile in altezza, usato sul piano di riscontro per segnare linee parallele.'],
+['tolleranz[ae]','Tolleranza','Differenza ammessa tra la misura massima e la minima di un pezzo. Nessun pezzo è perfetto: la tolleranza dice quanto può sbagliare restando buono.'],
+['rugosità','Rugosità','Misura delle piccole irregolarità di una superficie lavorata. Si indica con Ra, in micrometri: più è bassa, più la superficie è liscia.'],
+['accoppiament[oi]','Accoppiamento','Montaggio di un albero in un foro. Può essere con gioco (scorre), incerto o con interferenza (bloccato, montato a forza).'],
+['interferenz[ae]','Interferenza','In un accoppiamento: l\'albero è leggermente più grande del foro e va montato a forza o scaldando il pezzo esterno.'],
+['filettatur[ae]','Filettatura','Elica ricavata su un cilindro (vite) o in un foro (madrevite). Si indica, per esempio, con M10 × 1,5: diametro 10 mm, passo 1,5 mm.'],
+['bullon[ei]','Bullone','Insieme di vite e dado usato per collegare due pezzi in modo smontabile.'],
+['vit[ei]','Vite','Elemento filettato che si avvita in un dado o in un foro filettato per unire o fissare pezzi.'],
+['dad[oi]','Dado','Elemento con filettatura interna che si avvita sulla vite.'],
+['rondell[ae]','Rondella','Anello metallico sotto il dado o la testa della vite: distribuisce il carico e protegge la superficie.'],
+['ingranagg(?:io|i)','Ingranaggio','Ruota dentata che trasmette il moto a un\'altra ruota dentata. Il rapporto tra i numeri di denti dà il rapporto di trasmissione.'],
+['rapporto di trasmissione','Rapporto di trasmissione','Rapporto tra la velocità della ruota motrice e quella della ruota condotta: i = n₁ / n₂ = z₂ / z₁.'],
+['pulegg(?:ia|e)','Puleggia','Ruota con una gola in cui scorre una cinghia, per trasmettere il moto tra due alberi lontani.'],
+['cinghi(?:a|e)','Cinghia','Anello flessibile che trasmette il moto tra due pulegge.'],
+['cuscinett[oi]','Cuscinetto','Organo che sostiene un albero rotante riducendo l\'attrito, di solito con sfere o rulli tra due anelli.'],
+['alber(?:o|i)(?: motore| a camme)?','Albero','Elemento cilindrico rotante che trasmette il moto e la coppia, montato su cuscinetti.'],
+['momento torcente|coppia motrice','Momento torcente (coppia)','Effetto di rotazione prodotto da una forza: M = F · b, in newton per metro (N·m).'],
+['lubrificazion[ei]|lubrificant[ei]','Lubrificazione','Interposizione di olio o grasso tra superfici in movimento per ridurre attrito, usura e calore.'],
+['attrit[oi]','Attrito','Forza che si oppone allo scorrimento di due superfici a contatto. Produce calore e usura.'],
+['usura','Usura','Perdita progressiva di materiale delle superfici a contatto, causata da attrito, sporco e cattiva lubrificazione.'],
+['durezza','Durezza','Resistenza di un materiale a essere inciso o deformato in superficie. Si misura con le prove Brinell, Vickers e Rockwell.'],
+['tempra','Tempra','Trattamento termico: l\'acciaio si scalda e poi si raffredda rapidamente in acqua o olio. Diventa più duro ma anche più fragile.'],
+['trattament[oi] termic[oi]','Trattamento termico','Ciclo di riscaldamento e raffreddamento controllati che cambia le proprietà di un metallo: tempra, rinvenimento, ricottura.'],
+['acciai(?:o)?','Acciaio','Lega di ferro e carbonio con meno del 2,1% di carbonio. Resistente e lavorabile, è il metallo più usato in meccanica.'],
+['ghisa','Ghisa','Lega di ferro e carbonio con più del 2,1% di carbonio. Si cola bene negli stampi ma è fragile: si usa per basamenti e carter.'],
+['ottone','Ottone','Lega di rame e zinco, facile da lavorare e resistente alla corrosione: raccordi, rubinetti, viteria.'],
+['bronzo','Bronzo','Lega di rame e stagno, resistente all\'usura: boccole e bronzine.'],
+['leg(?:a|he)','Lega','Materiale metallico ottenuto unendo un metallo con altri elementi, per migliorarne le proprietà (acciaio, ottone, bronzo).'],
+['saldatur[ae]','Saldatura','Unione permanente di due pezzi metallici fondendo i bordi, con o senza materiale d\'apporto. Richiede maschera, guanti e aspirazione dei fumi.'],
+['brasatur[ae]','Brasatura','Unione di pezzi con un metallo d\'apporto che fonde a temperatura più bassa dei pezzi, che invece non fondono.'],
+['pneumatic(?:a|he)','Pneumatica','Tecnica che usa l\'aria compressa per muovere cilindri e attuatori.'],
+['oleodinamic(?:a|he)','Oleodinamica','Tecnica che usa olio in pressione per trasmettere grandi forze, come nelle presse e nelle macchine movimento terra.'],
+['valvol[ae]','Valvola','Dispositivo che apre, chiude o devia il passaggio di un fluido (aria, olio, acqua).'],
+['compressor[ei]','Compressore','Macchina che aspira aria e la comprime in un serbatoio per alimentare l\'impianto pneumatico.'],
+['pression[ei]','Pressione','Forza che agisce su una superficie: p = F / S. Si misura in pascal (Pa) o in bar (1 bar = 100 000 Pa).'],
+['pascal','Pascal (Pa)','Unità di misura della pressione: 1 Pa = 1 N su 1 m².'],
+['quot(?:a|e)','Quota','Nel disegno tecnico, la misura scritta sul disegno, con linee di misura e di riferimento.'],
+['proiezion[ei] ortogonal[ei]','Proiezioni ortogonali','Metodo di disegno che rappresenta un oggetto con più viste (di fronte, dall\'alto, di lato) proiettate su piani perpendicolari.'],
+['assonometri(?:a|e)','Assonometria','Disegno che mostra l\'oggetto in tre dimensioni in un\'unica vista: isometrica, cavaliera, monometrica.'],
+['sezion[ei]','Sezione','Nel disegno: vista dell\'oggetto tagliato da un piano, per mostrare l\'interno (le parti tagliate si tratteggiano). In elettrotecnica: l\'area del filo in mm².'],
+['DPI','DPI','Dispositivi di protezione individuale: casco, occhiali, guanti, scarpe antinfortunistiche, cuffie. Il datore li fornisce, il lavoratore deve usarli.'],
+['LOTO','LOTO (Lockout-Tagout)','Procedura di sicurezza: prima della manutenzione si isolano le energie della macchina, si blocca il sezionatore con un lucchetto personale e si appende un cartellino.'],
+['DVR','DVR','Documento di valutazione dei rischi: il datore di lavoro vi elenca i rischi dell\'azienda e le misure per ridurli.'],
+['RSPP','RSPP','Responsabile del servizio di prevenzione e protezione: aiuta il datore di lavoro a valutare i rischi e organizzare la sicurezza.'],
+['prepost[oi]','Preposto','Chi sovrintende al lavoro di altri e controlla che rispettino le regole di sicurezza, come il capo reparto.'],
+['datore di lavoro','Datore di lavoro','Il responsabile dell\'organizzazione: deve valutare i rischi, scrivere il DVR, formare i lavoratori e fornire i DPI.'],
+['pittogramm[ai]','Pittogramma di pericolo','Simbolo in un rombo con bordo rosso sulle etichette dei prodotti chimici: indica il tipo di pericolo (infiammabile, corrosivo, tossico…).'],
+['ergonomi(?:a|co|ca)','Ergonomia','Studio del lavoro adattato alla persona: postura, altezza del banco, sforzi e pause.'],
+['dB(?:\\(A\\))?|decibel','Decibel (dB)','Unità per misurare l\'intensità del suono. Sopra 80 dB(A) il datore deve fornire le protezioni per l\'udito; sopra 85 vanno indossate.'],
+['vibrazion[ei]','Vibrazioni','Oscillazioni di una macchina. Se aumentano possono indicare un guasto, come un cuscinetto usurato o un pezzo sbilanciato.'],
+['manutenzione predittiva','Manutenzione predittiva','Si interviene quando i dati (vibrazioni, temperatura, rumore) mostrano che il guasto si avvicina, prima che avvenga.'],
+['manutenzione preventiva','Manutenzione preventiva','Si interviene a scadenze fisse (ore di lavoro, chilometri, mesi) anche se la macchina funziona ancora.'],
+['manutenzione correttiva','Manutenzione correttiva','Si interviene dopo il guasto, per riparare.'],
+['MTBF','MTBF','Tempo medio tra due guasti: ore di funzionamento diviso numero di guasti. Più è alto, più la macchina è affidabile.'],
+['affidabilità','Affidabilità','Probabilità che un componente funzioni senza guastarsi per un certo tempo, nelle condizioni previste.'],
+['quattro tempi','Motore a quattro tempi','Ciclo di aspirazione, compressione, scoppio-espansione e scarico in due giri dell\'albero motore.'],
+['due tempi','Motore a due tempi','Motore che completa il ciclo in un solo giro dell\'albero: più semplice, ma consuma e inquina di più.'],
+['cilindrata','Cilindrata','Volume spazzato dai pistoni di un motore, in cm³: area del pistone × corsa × numero di cilindri.'],
+['pistone','Pistone','Organo che scorre nel cilindro del motore e, tramite la biella, fa ruotare l\'albero motore.'],
+['frizion[ei]','Frizione','Dispositivo che collega e scollega il motore dal cambio per partire e cambiare marcia.'],
+['newton','Newton (N)','Unità di misura della forza: la forza che dà a 1 kg l\'accelerazione di 1 m/s². Un oggetto di 1 kg pesa circa 9,8 N.'],
+['rendiment[oi]','Rendimento','Rapporto tra energia utile ed energia assorbita da una macchina: η = utile / assorbita, sempre minore di 1 (o del 100%).'],
+['densità','Densità','Massa per unità di volume: d = m / V, in kg/m³ o g/cm³. L\'acciaio ha densità circa 7,85 g/cm³.'],
+['kelvin','Kelvin (K)','Unità della temperatura assoluta: T(K) = t(°C) + 273. Lo zero kelvin è la temperatura più bassa possibile.'],
+['lev(?:a|e)','Leva','Asta rigida che ruota attorno a un fulcro: in equilibrio forza × braccio = resistenza × braccio.']
+];
+const NOGL={ita:1,sto:1,eng:1,geo:1,dir:1};
+const GLRE=new RegExp('(?<![\\p{L}\\p{N}])(?:'+GLOSS.map(g=>'('+g[0]+')').join('|')+')(?![\\p{L}])','giu');
+const glIdx=m=>m.slice(1,GLOSS.length+1).findIndex(x=>x!==undefined);
+const glOn=id=>{const g=P(id)&&P(id).g;return!!(g&&!NOGL[g[0]])};
+function gl(html,seen){if(!html)return html;return String(html).split(/(<[^>]+>)/).map(p=>p[0]=='<'?p:p.replace(GLRE,(...a)=>{const i=glIdx(a.slice(0,GLOSS.length+1));if(i<0||seen.has(i))return a[0];seen.add(i);return`<button type="button" class="gl" data-gl="${i}" aria-haspopup="dialog">${a[0]}</button>`})).join('')}
+const glFind=t=>{const r=[];for(const m of String(t).replace(/<[^>]+>/g,' ').matchAll(GLRE)){const i=glIdx(m);if(i>=0&&!r.includes(i))r.push(i)}return r};
+let glBack=null;
+function glOpen(i,b){glBack=b;$('#gloT').textContent=GLOSS[i][1];$('#gloD').textContent=GLOSS[i][2];$('#glo').hidden=false;$('#gloX').focus()}
+function glClose(){$('#glo').hidden=true;if(glBack&&document.contains(glBack))glBack.focus();glBack=null}
+const Q=id=>(st.solved[id]&&st.prac&&st.prac[id])||P(id);
+function regen(id){const o=P(id);if(!o.g)return null;const[k,i]=o.g,e=GEN[k]&&GEN[k][st.lvl]&&GEN[k][st.lvl][i];if(!e)return null;const sig=x=>JSON.stringify([x.q,x.it||x.l||x.fl||x.st||x.o]);let n;for(let t=0;t<8;t++){n=e[1]();if(sig(n)!=sig(o))break}n.mat=o.mat;return n}
+function ripasso(s,id){
+  const n=st.serr[id],on=glOn(id);
+  const pool=[s.q,s.hint,whyOf(s),...(s.it||[]).flatMap(i=>[i.q,...i.o]),...(s.t=='match'?[...s.l,...s.r]:[]),...(s.t=='order'?s.st:[]),...(s.t=='sel'?s.o.map(x=>x[0]):[]),...(s.ch?s.ch.o:[]),...(s.fl||[]).map(f=>f.l)].join(' ');
+  const terms=on?glFind(pool).slice(0,6):[],topic=s.mat.split(' · ').slice(1).join(' · ')||s.mat;
+  return`<div class="rip"><h3>Ripasso · ${topic}</h3><p>Su questo esercizio avete fatto ${n==1?'un errore':n+' errori'}: ecco un riepilogo dell'argomento.</p>${s.hint?`<p><b>In breve.</b> ${s.hint}</p>`:''}<p><b>La soluzione spiegata.</b> ${whyOf(s)}</p>${terms.length?`<p style="margin-bottom:4px"><b>Parole da ricordare</b></p><dl class="gld">${terms.map(i=>`<dt>${GLOSS[i][1]}</dt><dd>${GLOSS[i][2]}</dd>`).join('')}</dl>`:''}${s.g?`<p style="margin-bottom:0">Per fissare l'argomento rifate un esercizio simile con dati nuovi: non conta né per il tempo né per gli errori.</p>`:''}</div>`}
 /* ---------- vista e verifica generiche ---------- */
 const chips=(nm_,type,opts)=>`<div class="chips">${opts.map((t,i)=>`<label class="chip"><input type="${type}" name="${nm_}" value="${i}">${t}</label>`).join('')}</div>`;
 const lotoList=s=>s.o.map((v,i)=>`<li><em>${i+1}.</em><span>${s.st[v]}</span><button data-mv="-1" data-i="${i}" aria-label="Sposta su" ${i==0?'disabled':''}>↑</button><button data-mv="1" data-i="${i}" aria-label="Sposta giù" ${i==s.o.length-1?'disabled':''}>↓</button></li>`).join('');
@@ -1061,19 +1282,21 @@ let mAct=-1;
 const mRows=q=>q.l.map((l,k)=>`<button class="mpair${q.sel[k]>=0?' set':''}${k==mAct?' on':''}" data-ml="${k}" aria-pressed="${k==mAct}"><i>${k+1}</i><span><b>${l}</b><small>${q.sel[k]>=0?'→ '+q.r[q.sel[k]]:'Toccate per scegliere la risposta'}</small></span></button>`).join('');
 const mOpts=q=>q.r.map((r,j)=>{const k=q.sel.indexOf(j);return`<button class="mopt${k>=0?' used':''}" data-mr="${j}"><i>${k>=0?k+1:''}</i><span>${r}</span></button>`}).join('');
 const mFor=q=>mAct>=0?`Risposta per <b>${mAct+1}. ${q.l[mAct]}</b>:`:(q.sel.includes(-1)?'Toccate un elemento qui sopra.':'Tutto abbinato: premete «Verifica».');
-function mDraw(){const q=P(st.open);$('#mlist').innerHTML=mRows(q);$('#mopts').innerHTML=mOpts(q);$('#mfor').innerHTML=mFor(q)}
-function mPick(j){const q=P(st.open);if(mAct<0)mAct=q.sel.indexOf(-1);if(mAct<0)return;
+function mDraw(){const q=Q(st.open);$('#mlist').innerHTML=mRows(q);$('#mopts').innerHTML=mOpts(q);$('#mfor').innerHTML=mFor(q)}
+function mPick(j){const q=Q(st.open);if(mAct<0)mAct=q.sel.indexOf(-1);if(mAct<0)return;
   if(q.sel[mAct]===j)q.sel[mAct]=-1;else{const o=q.sel.indexOf(j);if(o>=0)q.sel[o]=-1;q.sel[mAct]=j}
   const n=q.sel.length;let nx=-1;for(let d=1;d<=n;d++){const k=(mAct+d)%n;if(q.sel[k]<0){nx=k;break}}mAct=nx;save();mDraw()}
-function view(s){
-  let h=`<p>${s.q}</p>`;if(s.box)h+=`<p><span class="f">${s.box}</span></p>`;if(s.svg)h+=s.svg;
+function view(s,on){
+  const seen=new Set(),G_=x=>on?gl(x,seen):x;
+  let h=`<p>${G_(s.q)}</p>`;if(s.box)h+=`<p><span class="f">${s.box}</span></p>`;if(s.svg)h+=s.svg;
   if(s.t=='num'){if(s.ch)h+=`<p style="margin:10px 0 6px"><b>1.</b> Scegliete l'equazione che descrive il problema</p>${chips('eqc','radio',s.ch.o)}`;
     h+=`<div class="two">${s.fl.map((f,i)=>`<div><label class="l" for="n${i}">${s.ch?'2. ':''}${f.l}</label><input type="text" id="n${i}" inputmode="decimal" autocomplete="off"></div>`).join('')}</div>`}
   else if(s.t=='cal')h+=`<div class="zoom"><span>Ingrandimento</span>${[1,2,3].map(z=>`<button data-z="${z}" class="${z==zoom?'on':''}" aria-pressed="${z==zoom}">×${z}</button>`).join('')}</div><div class="scroll cal" id="calbox">${calSvg(s)}</div><label class="l" for="n0">Misura letta in mm</label><input type="text" id="n0" inputmode="decimal" autocomplete="off" placeholder="es. 12,45">`;
-  else if(s.t=='mc')h+=s.it.map((it,k)=>`<p style="margin:14px 0 6px"><b>${s.it.length>1?k+1+'. ':''}${it.q}</b></p>${chips('m'+k,'radio',it.o)}`).join('');
+  else if(s.t=='mc')h+=s.it.map((it,k)=>`<p style="margin:14px 0 6px"><b>${s.it.length>1?k+1+'. ':''}${G_(it.q)}</b></p>${chips('m'+k,'radio',it.o)}`).join('');
   else if(s.t=='sel')h+=chips('sel','checkbox',s.o.map(x=>x[0]));
-  else if(s.t=='match'){const q=P(s.id);if(!q.sel||q.sel.length!=q.l.length)q.sel=q.l.map(()=>-1);mAct=q.sel.indexOf(-1);h+=`<p class="mhelp">Toccate un elemento, poi la risposta che gli corrisponde. Per cambiare, toccate di nuovo l'elemento.</p><div class="mlist" id="mlist">${mRows(q)}</div><p class="l" id="mfor" role="status">${mFor(q)}</p><div class="mopts" id="mopts">${mOpts(q)}</div>`}
+  else if(s.t=='match'){const q=Q(st.open);if(!q.sel||q.sel.length!=q.l.length)q.sel=q.l.map(()=>-1);mAct=q.sel.indexOf(-1);h+=`<p class="mhelp">Toccate un elemento, poi la risposta che gli corrisponde. Per cambiare, toccate di nuovo l'elemento.</p><div class="mlist" id="mlist">${mRows(q)}</div><p class="l" id="mfor" role="status">${mFor(q)}</p><div class="mopts" id="mopts">${mOpts(q)}</div>`}
   else if(s.t=='order')h+=`<ol class="loto" id="lotol">${lotoList(s)}</ol>`;
+  if(seen.size)h=`<p class="gltip">Le parole con il <span>?</span> hanno una spiegazione: toccatele per leggerla.</p>`+h;
   return h;
 }
 function verify(s){
@@ -1116,16 +1339,21 @@ function panel(){
   if(id=='door'){const f=ST.filter(s=>st.solved[s.id]);
     p.innerHTML=`<div class="hd"><i>⇥</i><div><h2>Porta di uscita</h2><small>Tastierino della serratura</small></div></div><p>Il tastierino chiede il codice a 7 cifre, nell'ordine delle postazioni da 1 a 7.</p><p style="margin-bottom:4px"><b>Taccuino</b></p><div class="found">${f.length?f.map(s=>`<span>${s.n} → ${s.d}</span>`).join(''):'<span>Nessuna cifra ancora</span>'}</div><label class="l" for="code-in">Codice</label><input type="text" id="code-in" class="big" maxlength="7" inputmode="numeric" autocomplete="off"><div id="fb" role="status"></div><div class="acts"><button class="btn" id="go">Apri la porta</button></div>`;return}
   const s=byId(id);let h=`<div class="hd"><i>${s.n}</i><div><h2>${s.name}</h2><small>${s.mat}</small></div></div>`;
-  if(st.solved[id])h+=`<div class="won"><b>${s.d}</b><span>Cifra trovata per la postazione ${s.n}</span></div><p>${whyOf(s)}</p><div class="acts"><button class="btn alt" data-s="">Torna alla mappa</button></div>`;
-  else h+=view(s)+`<div id="fb" role="status"></div><div class="acts"><button class="btn" id="go">Verifica</button><button class="btn alt" id="hint" ${st.hint[id]?'disabled':''}>${st.hint[id]?'Aiuto usato':'Aiuto · −2 min'}</button></div>${st.hint[id]?`<div class="hint"><b>Aiuto.</b> ${s.hint}</div>`:''}`;
-  p.innerHTML=h;if(s.t=='cal'&&!st.solved[id]){const b=$('#calbox');if(b)b.scrollLeft=5*12*zoom}
+  const on=glOn(id),pr=st.solved[id]&&st.prac[id],pd=st.pdone[id];
+  if(pr)h+=`<div class="pracb"><b>Esercizio di ripasso.</b> La cifra <b>${s.d}</b> è già vostra: qui non contano né il tempo né gli errori.</div>`+view(pr,on)+`<div id="fb" role="status"></div><div class="acts"><button class="btn" id="go">Verifica</button><button class="btn alt" id="phint" ${pr.sh?'disabled':''}>Suggerimento</button><button class="btn alt" id="endrep">Chiudi il ripasso</button></div><div id="phbox">${pr.sh&&pr.hint?`<div class="hint"><b>Suggerimento.</b> ${gl(pr.hint,new Set())}</div>`:''}</div>`;
+  else if(st.solved[id])h+=`<div class="won"><b>${s.d}</b><span>Cifra trovata per la postazione ${s.n}</span></div>${pd?`<div class="pok"><b>Esercizio di ripasso risolto${pd.n>1?` (${pd.n} in tutto)`:''}.</b> ${pd.why}</div>`:''}${st.serr[id]?ripasso(s,id):`<p>${whyOf(s)}</p>`}<div class="acts">${st.serr[id]&&s.g?`<button class="btn" id="rep">${pd?'Rifate un altro esercizio simile':'Rifate un esercizio simile'}</button>`:''}<button class="btn alt" data-s="">Torna alla mappa</button></div>`;
+  else h+=view(s,on)+`<div id="fb" role="status"></div><div class="acts"><button class="btn" id="go">Verifica</button><button class="btn alt" id="hint" ${st.hint[id]?'disabled':''}>${st.hint[id]?'Aiuto usato':'Aiuto · −2 min'}</button></div>${st.hint[id]?`<div class="hint"><b>Aiuto.</b> ${on?gl(s.hint,new Set()):s.hint}</div>`:''}`;
+  p.innerHTML=h;const cs=pr||(!st.solved[id]&&s);if(cs&&cs.t=='cal'){const b=$('#calbox');if(b)b.scrollLeft=5*12*zoom}
 }
 function all(){head();map();panel()}
-function open(id){st.open=id||null;save();map();panel();if(id&&innerWidth<1000)$('#panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+function toPanel(){if(innerWidth<1000)$('#panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+function open(id){st.open=id||null;save();map();panel();if(id)toPanel()}
 function say(m){const f=$('#fb');if(f){f.textContent=m;f.className='no'}}
 function check(){
   if(st.open=='door'){const v=$('#code-in').value.replace(/\D/g,'');if(v==CODE){st.done=true;st.tEnd=Date.now();save();all();win()}else{st.err++;save();head();say(v.length<7?'Il codice ha 7 cifre.':'Codice errato: la serratura resta chiusa.')}return}
-  const s=byId(st.open),r=verify(P(s.id));if(r===true){st.solved[s.id]=true;save();all()}else{st.err++;save();head();say(r)}
+  const s=byId(st.open),id=s.id;
+  if(st.solved[id]&&st.prac[id]){const pr=st.prac[id],r=verify(pr);if(r===true){st.pdone[id]={n:((st.pdone[id]||{}).n||0)+1,why:whyOf(pr)};delete st.prac[id];save();panel();toPanel()}else say(r);return}
+  const r=verify(P(id));if(r===true){st.solved[id]=true;save();all()}else{st.err++;st.serr[id]=(st.serr[id]||0)+1;save();head();say(r)}
 }
 function fillLv(sel){const s=$('#sb').value,[a,b]=LVR[s],u=Math.min(b,Math.max(prog[s]||a,a)),c=Math.max(a,Math.min(sel||u,u));$('#lv').innerHTML=[1,2,3,4,5].filter(n=>n>=a&&n<=b).map(n=>`<option value="${n}" ${n>u?'disabled':''} ${n==c?'selected':''}>Livello ${n} · classe ${n}ª${n>u?' (bloccato)':''}</option>`).join('')}
 function startCard(){
@@ -1152,19 +1380,25 @@ function askNew(resume){
   $('#ov').hidden=false;$('#newg').focus();
 }
 function begin(sub,lvl){const t=st.team,d=st.dur;st=fresh(sub,lvl);st.team=t;st.dur=d;st.t0=Date.now();save();$('#ov').hidden=true;all()}
-function reset(){const s=st.sub,l=st.lvl,t=st.team,d=st.dur;st=fresh(s,l);st.team=t;st.dur=d;save();all();startCard()}
+function reset(){const s=st.sub,l=st.lvl,t=st.team,d=st.dur;st=fresh(s,l);st.team=t;st.dur=d;save();all();STRUM.clear();startCard()}
 function solTable(){return`<p>Soluzioni della partita in corso su questo dispositivo (${SUBN[st.sub]}, livello ${st.lvl}). Con una nuova partita i quesiti cambiano.</p><div class="scroll"><table class="sol"><thead><tr><th>Postazione</th><th>Soluzione</th><th>Cifra</th></tr></thead><tbody>${ST.map(s=>`<tr><td>${s.n}. ${s.name}<br><small>${s.mat}</small></td><td>${whyOf(s)}</td><td><b>${s.d}</b></td></tr>`).join('')}<tr><td>Porta</td><td>Codice completo</td><td><b>${CODE}</b></td></tr></tbody></table></div><p style="margin-top:12px">Livelli sbloccati su questo dispositivo: ${SUBJ.map(s=>`${s[2]} ${prog[s[0]]}`).join(' · ')}.</p><div class="acts"><button class="btn alt" id="unl">Sblocca tutti i livelli</button><button class="btn alt" id="rst">Nuova partita con nuovi quesiti</button></div>`}
 
 document.addEventListener('change',e=>{if(e.target.id=='sb')fillLv()});
 document.addEventListener('click',e=>{
+  if(e.target.id=='glo')return glClose();
   const t=e.target.closest('button,[data-s]');if(!t)return;
+  if(t.dataset.gl!==undefined){e.preventDefault();return glOpen(+t.dataset.gl,t)}
+  if(t.id=='gloX')return glClose();
+  if(t.id=='rep'){const n=regen(st.open);if(n){st.prac[st.open]=n;save();panel();toPanel()}return}
+  if(t.id=='endrep'){delete st.prac[st.open];save();panel();toPanel();return}
+  if(t.id=='phint'){const pr=st.prac[st.open];if(pr){pr.sh=1;save();t.disabled=true;if(pr.hint)$('#phbox').innerHTML=`<div class="hint"><b>Suggerimento.</b> ${gl(pr.hint,new Set())}</div>`}return}
   if(t.dataset.s!==undefined&&!t.dataset.mv)return open(t.dataset.s);
   if(t.dataset.ml!==undefined){mAct=+t.dataset.ml;mDraw();return}
   if(t.dataset.mr!==undefined)return mPick(+t.dataset.mr);
   if(t.id=='go')return check();
   if(t.id=='hint'){st.hint[st.open]=true;save();head();panel();return}
-  if(t.dataset.z){zoom=+t.dataset.z;const box=$('#calbox'),c=box.scrollLeft/box.scrollWidth;box.innerHTML=calSvg(P(st.open));box.scrollLeft=c*box.scrollWidth;$$('[data-z]').forEach(b=>{b.classList.toggle('on',b==t);b.setAttribute('aria-pressed',b==t)});return}
-  if(t.dataset.mv){const s=P(st.open),o=s.o,i=+t.dataset.i,j=i+ +t.dataset.mv;[o[i],o[j]]=[o[j],o[i]];save();$('#lotol').innerHTML=lotoList(s);const nb=$(`#lotol [data-i="${j}"][data-mv="${t.dataset.mv}"]`)||$(`#lotol [data-i="${j}"]`);if(nb)nb.focus();return}
+  if(t.dataset.z){zoom=+t.dataset.z;const box=$('#calbox'),c=box.scrollLeft/box.scrollWidth;box.innerHTML=calSvg(Q(st.open));box.scrollLeft=c*box.scrollWidth;$$('[data-z]').forEach(b=>{b.classList.toggle('on',b==t);b.setAttribute('aria-pressed',b==t)});return}
+  if(t.dataset.mv){const s=Q(st.open),o=s.o,i=+t.dataset.i,j=i+ +t.dataset.mv;[o[i],o[j]]=[o[j],o[i]];save();$('#lotol').innerHTML=lotoList(s);const nb=$(`#lotol [data-i="${j}"][data-mv="${t.dataset.mv}"]`)||$(`#lotol [data-i="${j}"]`);if(nb)nb.focus();return}
   if(t.id=='startb'){st.team=$('#team').value.trim().slice(0,24);st.dur=+$('#dur').value;return begin($('#sb').value,+$('#lv').value)}
   if(t.id=='nextl')return begin(st.sub,st.lvl+1);
   if(t.id=='arcb')return ARC.open(st.lvl,()=>{if(st.lvl<LVR[st.sub][1]&&(prog[st.sub]||1)<st.lvl+1){prog[st.sub]=st.lvl+1;saveP()}win()},()=>win());
@@ -1177,6 +1411,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('focusin',e=>{const f=e.target;if(innerWidth<1000&&f.matches&&f.matches('#panel input[type=text]'))setTimeout(()=>{const l=f.closest('div')||f;l.scrollIntoView({block:'center',behavior:'smooth'})},350)});
 document.addEventListener('keydown',e=>{
+  if(e.key=='Escape'&&!$('#glo').hidden){e.preventDefault();return glClose()}
+  if(e.key=='Tab'&&!$('#glo').hidden){e.preventDefault();$('#gloX').focus();return}
   if((e.key=='Enter'||e.key==' ')&&e.target.classList&&e.target.classList.contains('hit')){e.preventDefault();open(e.target.dataset.s)}
   if(e.key=='Enter'&&e.target.matches('#panel input[type=text]')){e.preventDefault();check()}
 });
@@ -1314,6 +1550,86 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   else if(b.id=='arcx'){stop();const f=G.onExit;G=null;f&&f()}
   else if(b.id=='arcok'){stop();const f=G.onWin;G=null;f&&f()}});
 return{open,stop,get G(){return G}};
+})();
+
+/* ---------- strumenti per il PC: foglio e calcolatrice ---------- */
+const STRUM=(()=>{
+  const pad=$('#pad'),calc=$('#calc'),cv=$('#padc'),cx=cv.getContext('2d');
+  let col='#141719',wid=2,drawing=false,last=null,undo=[],lastIn=null,placed={pad:false,calc:false};
+  const W=560,H=380;
+  function sizeCanvas(){const r=devicePixelRatio||1,img=cv.width?cx.getImageData(0,0,cv.width,cv.height):null;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);cx.lineCap='round';cx.lineJoin='round';if(img)cx.putImageData(img,0,0)}
+  sizeCanvas();
+  /* apertura, chiusura, posizione */
+  function place(el,k){if(placed[k])return;placed[k]=true;const w=el.offsetWidth,h=el.offsetHeight;
+    const x=k=='calc'?innerWidth-w-24:Math.max(12,innerWidth-w-340),y=Math.max(12,innerHeight-h-80);el.style.left=Math.max(12,x)+'px';el.style.top=y+'px'}
+  function front(el){$$('.fl').forEach(f=>f.classList.toggle('top',f==el));pad.style.zIndex=el==pad?8:7;calc.style.zIndex=el==calc?8:7}
+  function toggle(k,show){const el=k=='pad'?pad:calc,b=k=='pad'?$('#tPad'):$('#tCalc');const s=show??el.hidden;el.hidden=!s;b.setAttribute('aria-expanded',s);if(s){place(el,k);clamp(el);front(el);(k=='calc'?el.querySelector('[data-ck="="]'):el.querySelector('.flx')).focus()}else b.focus()}
+  function clamp(el){const r=el.getBoundingClientRect();el.style.left=Math.min(Math.max(0,r.left),Math.max(0,innerWidth-Math.min(r.width,innerWidth)))+'px';el.style.top=Math.min(Math.max(0,r.top),Math.max(0,innerHeight-48))+'px'}
+  addEventListener('resize',()=>{[pad,calc].forEach(el=>{if(!el.hidden)clamp(el)})});
+  /* trascinamento dalla barra del titolo */
+  let drag=null;
+  document.addEventListener('pointerdown',e=>{const fl=e.target.closest('.fl');if(fl)front(fl);const h=e.target.closest('[data-drag]');if(!h||e.target.closest('button'))return;const el=$('#'+h.dataset.drag),r=el.getBoundingClientRect();drag={el,dx:e.clientX-r.left,dy:e.clientY-r.top};h.setPointerCapture(e.pointerId);e.preventDefault()});
+  document.addEventListener('pointermove',e=>{if(!drag)return;drag.el.style.left=e.clientX-drag.dx+'px';drag.el.style.top=e.clientY-drag.dy+'px'});
+  document.addEventListener('pointerup',()=>{if(drag){clamp(drag.el);drag=null}});
+  /* foglio */
+  const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
+  function snap(){try{undo.push(cx.getImageData(0,0,cv.width,cv.height));if(undo.length>25)undo.shift()}catch(e){}}
+  function style(){cx.globalCompositeOperation=col=='eraser'?'destination-out':'source-over';cx.strokeStyle=col=='eraser'?'#000':col;cx.fillStyle=cx.strokeStyle;cx.lineWidth=col=='eraser'?wid*6:wid}
+  cv.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);snap();drawing=true;last=pos(e);style();cx.beginPath();cx.arc(last.x,last.y,cx.lineWidth/2,0,7);cx.fill()});
+  cv.addEventListener('pointermove',e=>{if(!drawing)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs){const p=pos(ev);cx.beginPath();cx.moveTo(last.x,last.y);cx.lineTo(p.x,p.y);cx.stroke();last=p}});
+  const stop=()=>{drawing=false;cx.globalCompositeOperation='source-over'};
+  cv.addEventListener('pointerup',stop);cv.addEventListener('pointercancel',stop);
+  function clear(){cx.clearRect(0,0,W,H);undo=[]}
+  function back(){const im=undo.pop();if(im){cx.globalCompositeOperation='source-over';cx.putImageData(im,0,0)}}
+  /* calcolatrice */
+  let ex='',ans=null;
+  const fmtN=v=>{if(!isFinite(v))return null;let s=Math.abs(v)>=1e12||(Math.abs(v)<1e-6&&v!==0)?v.toExponential(6).replace(/\.?0+e/,'e'):String(+v.toPrecision(12));return s.replace('.',',')};
+  function parse(src){
+    const t=[];let i=0;const s=src.replace(/\s/g,'');
+    while(i<s.length){const c=s[i];
+      if(/[0-9,.]/.test(c)){let j=i;while(j<s.length&&/[0-9,.]/.test(s[j]))j++;const n=s.slice(i,j).replace(',','.');if((n.match(/\./g)||[]).length>1||n=='.')throw 0;t.push(+n);i=j;continue}
+      if('+−-×*÷/^()%²√π'.includes(c)){t.push({'-':'−','*':'×','/':'÷'}[c]||c);i++;continue}
+      if(s.startsWith('Ans',i)){t.push(ans??0);i+=3;continue}
+      throw 0}
+    let p=0;const peek=()=>t[p],eat=()=>t[p++];
+    const startsFactor=x=>typeof x=='number'||x=='('||x=='π'||x=='√';
+    function expr(){let v=term();while(peek()=='+'||peek()=='−'){const o=eat(),w=term();v=o=='+'?v+w:v-w}return v}
+    function term(){let v=unary();for(;;){if(peek()=='×'||peek()=='÷'){const o=eat(),w=unary();v=o=='×'?v*w:v/w}else if(startsFactor(peek()))v*=unary();else return v}}
+    function unary(){if(peek()=='−'){eat();return-unary()}if(peek()=='+'){eat();return unary()}return power()}
+    function power(){const b=post();if(peek()=='^'){eat();return Math.pow(b,unary())}return b}
+    function post(){let v=prim();while(peek()=='%'||peek()=='²'){v=eat()=='%'?v/100:v*v}return v}
+    function prim(){const x=eat();if(typeof x=='number')return x;if(x=='π')return Math.PI;if(x=='√'){const v=post();if(v<0)throw 0;return Math.sqrt(v)}if(x=='('){const v=expr();if(peek()==')')eat();return v}throw 0}
+    if(!t.length)throw 0;const v=expr();if(p<t.length)throw 0;return v}
+  function show(final){$('#cexp').textContent=ex;const out=$('#cres');out.classList.remove('err');
+    if(!ex){out.textContent=ans==null?'0':fmtN(ans);return}
+    try{const v=parse(ex),f=fmtN(v);if(f==null){if(final){out.textContent='Impossibile: divisione per zero';out.classList.add('err')}else out.textContent='';return}out.textContent=(final?'':'= ')+f;if(final){ans=v;ex=''}}
+    catch(e){if(final){out.textContent='Espressione non valida';out.classList.add('err')}else out.textContent=''}}
+  function key(k){$('#cmsg').textContent='';
+    if(k=='C'){ex='';ans=null}
+    else if(k=='BS')ex=ex.replace(/√\($|.$/u,'');
+    else if(k=='='){if(ex){const before=ex;show(true);if(ans!=null&&!$('#cres').classList.contains('err'))$('#cexp').textContent=before+' ='}return}
+    else{if(!ex&&ans!=null&&/^[+−×÷^%²]/.test(k))ex=fmtN(ans);ex+=k}
+    show(false)}
+  calc.addEventListener('keydown',e=>{if(e.target.id=='cput'&&e.key=='Enter')return;if(e.key=='Escape'){e.preventDefault();e.stopPropagation();if(ex||ans!=null)key('C');else toggle('calc',false);return}const m={'Enter':'=','=':'=','Backspace':'BS','Delete':'C','*':'×','x':'×','/':'÷',':':'÷','-':'−','+':'+','.':',',',':',','(':'(',')':')','^':'^','%':'%','p':'π','r':'√('};
+    let k=m[e.key]||(/^[0-9]$/.test(e.key)?e.key:null);if(!k||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();e.stopPropagation();key(k)});
+  /* risultato nella casella della risposta */
+  document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('#panel input[type=text]'))lastIn=e.target});
+  function put(){const v=$('#cres').textContent.replace(/^= /,'');let f=lastIn&&document.contains(lastIn)?lastIn:$('#panel input[type=text]');
+    if(!/^-?[0-9]/.test(v)){$('#cmsg').textContent='Prima calcolate un risultato.';return}
+    if(!f){$('#cmsg').textContent='In questa postazione non c\'è una casella in cui scrivere un numero.';return}
+    f.value=v;f.focus();$('#cmsg').textContent='Risultato inserito: ora premete «Verifica».'}
+  /* clic */
+  document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id=='tPad')return toggle('pad');if(t.id=='tCalc')return toggle('calc');
+    if(t.dataset.close)return toggle(t.dataset.close,false);
+    if(t.dataset.pc){col=t.dataset.pc;$$('.pcol').forEach(b=>{b.classList.toggle('on',b==t);b.setAttribute('aria-pressed',b==t)});return}
+    if(t.dataset.pw){wid=+t.dataset.pw;$$('.pw').forEach(b=>{b.classList.toggle('on',b==t);b.setAttribute('aria-pressed',b==t)});return}
+    if(t.id=='padUndo')return back();
+    if(t.id=='padClr'){if(t.dataset.c){clear();delete t.dataset.c;t.textContent='Cancella tutto'}else{t.dataset.c=1;t.textContent='Sicuri? Cancella';setTimeout(()=>{delete t.dataset.c;t.textContent='Cancella tutto'},3000)}return}
+    if(t.dataset.ck)return key(t.dataset.ck);
+    if(t.id=='cput')return put()});
+  pad.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='z'){e.preventDefault();back()}if(e.key=='Escape')toggle('pad',false)});
+  return{clear:()=>{clear();ex='';ans=null;show(false)},toggle}
 })();
 
 const ok=d=>d&&d.t0&&LVR[d.sub]&&d.lvl>=LVR[d.sub][0]&&d.lvl<=LVR[d.sub][1]&&d.p&&BASE.every(b=>d.p[b.id]&&d.p[b.id].t);
