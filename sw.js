@@ -1,7 +1,7 @@
 // Service worker di «Officina chiusa».
 // Quando pubblicate una nuova versione dell'app, cambiate il numero qui sotto:
 // i telefoni scaricheranno i file aggiornati alla prossima apertura.
-const VERSIONE = 'officina-v9';
+const VERSIONE = 'officina-v10';
 const FONT = 'officina-font';
 const FILE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
