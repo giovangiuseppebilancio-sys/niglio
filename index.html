@@ -104,12 +104,12 @@ label.l{display:block;font-weight:600;margin:12px 0 4px}
 .gld dd{margin:0 0 4px}
 .pracb{border-left:6px solid var(--yel);background:var(--sel);padding:10px 14px;border-radius:0 6px 6px 0;margin-bottom:12px}
 .pok{border-left:6px solid var(--ok);background:var(--bg);padding:10px 14px;border-radius:0 6px 6px 0;margin-bottom:12px}
-.tools{position:fixed;right:16px;bottom:16px;z-index:7;display:none;gap:8px}
+.tools{position:fixed;right:16px;bottom:16px;z-index:10;display:none;gap:8px}
 @media(min-width:820px),(hover:hover) and (pointer:fine){.tools{display:flex}}
 .tbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22)}
 .tbtn svg{width:20px;height:20px}
 .tbtn[aria-expanded=true]{background:var(--ink);color:var(--bg)}
-.fl{position:fixed;z-index:7;background:var(--panel);color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden}
+.fl{position:fixed;z-index:10;background:var(--panel);color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden}
 .fl[hidden]{display:none}
 .fl.top{box-shadow:0 12px 36px rgba(0,0,0,.38)}
 .flh{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;background:repeating-linear-gradient(-45deg,#141719 0 10px,#24292b 10px 20px);color:#fff;cursor:move;user-select:none;touch-action:none}
@@ -135,7 +135,66 @@ label.l{display:block;font-weight:600;margin:12px 0 4px}
 .ckeys .ceq{background:var(--yel);color:#141719;border-color:#141719}
 #cput{margin:0 10px 6px;width:calc(100% - 20px);font-size:15px}
 .cmsg{margin:0 12px 10px;font-size:14px;color:var(--mut);min-height:1em}
+.labtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.labtop h2{margin:0}
+.labcrumb{color:var(--mut);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.labgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:14px 0 4px}
+.labcard{display:flex;flex-direction:column;gap:8px;border:2px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.labcard header{display:flex;gap:12px;align-items:center}
+.labcard header svg{width:54px;height:54px;flex:none;border-radius:10px;background:#141719}
+.labcard h3{margin:0;font-size:18px;line-height:1.2}
+.labcard small{display:block;color:var(--mut);font-size:13px;font-weight:700}
+.labcard p{margin:0;font-size:15px}
+.labcard .acts{margin-top:auto}
+.labcard .btn{flex:1 1 120px;padding:0 12px}
+.labst{font-size:13px;color:var(--mut)}
+.labst b{color:var(--ok)}
+.labsteps{display:flex;gap:6px;margin:4px 0 14px}
+.labsteps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.labsteps i.on{background:var(--ink)}
+.labw{border:2px solid var(--line);border-radius:10px;background:#eef0f1;padding:8px;margin:10px 0;color:#141719}
+.labw svg{display:block;width:100%;height:auto;max-height:420px}
+.labw.tall svg{max-width:400px;margin:0 auto}
+#labtst svg{max-height:620px}
+.labctl{display:grid;gap:10px;margin:10px 0}
+.labctl label{font-weight:700;display:grid;gap:4px}
+.labctl input[type=range]{width:100%;accent-color:#141719;min-height:32px}
+.labctl select{max-width:200px}
+.labread{font-size:19px;font-weight:700;background:var(--bg);border-radius:8px;padding:8px 12px;display:inline-block}
+.lablist{margin:0 0 10px;padding-left:22px;display:grid;gap:4px}
+.lvls{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.lvls button{min-height:40px;padding:0 14px;border:2px solid var(--line);border-radius:20px;background:var(--bg);font-weight:700;cursor:pointer}
+.lvls button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.labq{font-size:17px}
+.labin{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:8px 0}
+.labin label{display:grid;gap:4px;font-weight:700}
+.labin input[type=text]{max-width:180px}
+.labin select{max-width:200px}
+.labfb{border-radius:10px;padding:12px 16px;margin:14px 0 0}
+.labfb.ok{background:#e3f4e8;border:2px solid var(--ok);color:#10391c}
+.labfb.no{background:#fde8e6;border:2px solid var(--red);color:#4a0d08}
+.labfb.sol{background:var(--bg);border:2px solid var(--yel);color:var(--ink)}
+.labfb h3{margin:0 0 6px;font-size:18px}
+.labfb p{margin:0 0 6px}
+.labfb ol,.labfb ul{margin:4px 0 6px;padding-left:22px}
+.streak{font-weight:700;font-size:14px;color:var(--mut)}
+.gearplate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:420px;background:#3b4246;padding:10px;border-radius:10px;margin:6px 0}
+.gearplate button{min-height:44px;border:2px solid #6d767b;border-radius:6px;background:#d8dcdf;font-weight:800;font-size:16px;cursor:pointer;color:#141719}
+.gearplate button.on{background:var(--yel);border-color:#141719}
+.gearplate button.good{background:#2f9e55;color:#fff;border-color:#10391c}
+.wrset{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.wrset button{min-width:56px;min-height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--panel);font-weight:800;cursor:pointer}
+.bandpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+.bandpick label{display:grid;gap:4px;font-weight:700}
+.bandpick select{max-width:none}
+.labtbl{border-collapse:collapse;margin:6px 0 10px;font-size:15px}
+.labtbl th,.labtbl td{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.labtbl th{background:var(--bg)}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #888;vertical-align:-2px;margin-right:4px}
+[data-lt],[data-ls]{cursor:pointer}
+[data-lt]:focus-visible,[data-ls]:focus-visible{outline:3px solid var(--yel)}
 .credit{font-style:italic;color:var(--mut);margin:4px 0 12px}
+.ver{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 8px;letter-spacing:.02em}
 .mhelp{color:var(--mut);margin:10px 0 8px}
 .mlist,.mopts{display:grid;gap:8px;margin-bottom:14px}
 .mopts{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
@@ -209,6 +268,7 @@ footer summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;d
       <div class="stat"><span>Tempo</span><b id="tm">--:--</b></div>
       <div class="stat"><span>Aiuti</span><b id="ah">0</b></div>
       <div class="stat"><span>Errori</span><b id="er">0</b></div>
+      <button class="newb" id="strh">Strumenti</button>
       <button class="newb" id="newh">Nuova partita</button>
     </div>
     <div class="code" id="code" aria-label="Codice della porta"></div>
@@ -336,6 +396,7 @@ footer summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;d
 <footer class="band">
   <div class="in">
     <p class="credit">Realizzato con la collaborazione di Francesco Giallaurino e Emanuele Santamaria della IV F</p>
+    <p class="ver" id="ver"></p>
     <details id="doc">
       <summary>Area docente</summary>
       <p>Inserite il PIN per vedere soluzioni e azzerare la partita su questo dispositivo.</p>
@@ -386,6 +447,7 @@ footer summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;d
 
 <script>
 {
+const VER='1.15 · 17 dicembre 2026';
 /* ================= utilità ================= */
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
@@ -1357,12 +1419,12 @@ function check(){
 }
 function fillLv(sel){const s=$('#sb').value,[a,b]=LVR[s],u=b,c=Math.max(a,Math.min(sel||a,u));$('#lv').innerHTML=[1,2,3,4,5].filter(n=>n>=a&&n<=b).map(n=>`<option value="${n}" ${n>u?'disabled':''} ${n==c?'selected':''}>Livello ${n} · classe ${n}ª${n>u?' (bloccato)':''}</option>`).join('')}
 function startCard(){
-  $('#ovc').innerHTML=`<h2>Officina chiusa</h2><p class="credit">Realizzato con la collaborazione di Francesco Giallaurino e Emanuele Santamaria della IV F</p><p>La porta dell'officina si è bloccata: risolvete i sette enigmi, ricostruite il codice e uscite. Ogni materia ha i livelli delle classi in cui si studia: biennio 1–2, triennio 3–5, le altre dalla 1ª alla 5ª. Potete scegliere liberamente il livello da cui partire. Quando uscite potete affrontare la prova arcade «Fuga alla macchinetta». Ogni partita ha quesiti nuovi.</p>
+  $('#ovc').innerHTML=`<h2>Officina chiusa</h2><p class="ver">Versione ${VER}</p><p class="credit">Realizzato con la collaborazione di Francesco Giallaurino e Emanuele Santamaria della IV F</p><p>La porta dell'officina si è bloccata: risolvete i sette enigmi, ricostruite il codice e uscite. Ogni materia ha i livelli delle classi in cui si studia: biennio 1–2, triennio 3–5, le altre dalla 1ª alla 5ª. Potete scegliere liberamente il livello da cui partire. Quando uscite potete affrontare la prova arcade «Fuga alla macchinetta». Ogni partita ha quesiti nuovi.</p>
   <label class="l" for="sb">Materia</label><select id="sb" style="max-width:none">${[...new Set(SUBJ.map(s=>s[3]))].map(g=>`<optgroup label="${g}">${SUBJ.filter(s=>s[3]==g).map(([k,n,,,a,b])=>`<option value="${k}" ${k==st.sub?'selected':''}>${n}${a==b?'':` (${a}ª–${b}ª)`}</option>`).join('')}</optgroup>`).join('')}</select>
   <label class="l" for="lv">Livello</label><select id="lv" style="max-width:none"></select>
   <label class="l" for="team">Nome della squadra</label><input type="text" id="team" maxlength="24" autocomplete="off" placeholder="es. Squadra Tornio" value="${esc(st.team)}">
   <label class="l" for="dur">Tempo a disposizione</label><select id="dur">${[30,45,60].map(m=>`<option value="${m}" ${m==st.dur?'selected':''}>${m} minuti</option>`).join('')}</select>
-  <div class="acts"><button class="btn" id="startb">Inizia la partita</button></div>`;
+  <div class="acts"><button class="btn" id="startb">Inizia la partita</button><button class="btn alt" id="strb">Strumenti: imparo e mi esercito</button></div>`;
   fillLv(st.lvl);$('#ov').hidden=false;
 }
 function win(){
@@ -1403,6 +1465,8 @@ document.addEventListener('click',e=>{
   if(t.id=='nextl')return begin(st.sub,st.lvl+1);
   if(t.id=='arcb')return ARC.open(st.lvl,()=>{if(st.lvl<LVR[st.sub][1]&&(prog[st.sub]||1)<st.lvl+1){prog[st.sub]=st.lvl+1;saveP()}win()},()=>win());
   if(t.id=='closeov'){$('#ov').hidden=true;return}
+  if(t.id=='strb'){ARC.stop();return LAB.open(startCard)}
+  if(t.id=='strh'){ARC.stop();return LAB.open(()=>{$('#ov').hidden=true})}
   if(t.id=='newg')return reset();
   if(t.id=='newh'){ARC.stop();return st.t0&&!st.done?askNew(false):reset()}
   if(t.id=='pinb'){$('#docx').innerHTML=$('#pin').value.trim().toLowerCase()=='officina'?solTable():'<p>PIN non corretto.</p>';return}
@@ -1639,7 +1703,7 @@ const STRUM=(()=>{
   /* apertura, chiusura, posizione */
   function place(el,k){if(placed[k])return;placed[k]=true;const w=el.offsetWidth,h=el.offsetHeight;
     const x=k=='calc'?innerWidth-w-24:Math.max(12,innerWidth-w-340),y=Math.max(12,innerHeight-h-80);el.style.left=Math.max(12,x)+'px';el.style.top=y+'px'}
-  function front(el){$$('.fl').forEach(f=>f.classList.toggle('top',f==el));pad.style.zIndex=el==pad?8:7;calc.style.zIndex=el==calc?8:7}
+  function front(el){$$('.fl').forEach(f=>f.classList.toggle('top',f==el));pad.style.zIndex=el==pad?11:10;calc.style.zIndex=el==calc?11:10}
   function toggle(k,show){const el=k=='pad'?pad:calc,b=k=='pad'?$('#tPad'):$('#tCalc');const s=show??el.hidden;el.hidden=!s;b.setAttribute('aria-expanded',s);if(s){place(el,k);clamp(el);front(el);(k=='calc'?el.querySelector('[data-ck="="]'):el.querySelector('.flx')).focus()}else b.focus()}
   function clamp(el){const r=el.getBoundingClientRect();el.style.left=Math.min(Math.max(0,r.left),Math.max(0,innerWidth-Math.min(r.width,innerWidth)))+'px';el.style.top=Math.min(Math.max(0,r.top),Math.max(0,innerHeight-48))+'px'}
   addEventListener('resize',()=>{[pad,calc].forEach(el=>{if(!el.hidden)clamp(el)})});
@@ -1690,8 +1754,8 @@ const STRUM=(()=>{
   calc.addEventListener('keydown',e=>{if(e.target.id=='cput'&&e.key=='Enter')return;if(e.key=='Escape'){e.preventDefault();e.stopPropagation();if(ex||ans!=null)key('C');else toggle('calc',false);return}const m={'Enter':'=','=':'=','Backspace':'BS','Delete':'C','*':'×','x':'×','/':'÷',':':'÷','-':'−','+':'+','.':',',',':',','(':'(',')':')','^':'^','%':'%','p':'π','r':'√('};
     let k=m[e.key]||(/^[0-9]$/.test(e.key)?e.key:null);if(!k||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();e.stopPropagation();key(k)});
   /* risultato nella casella della risposta */
-  document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('#panel input[type=text]'))lastIn=e.target});
-  function put(){const v=$('#cres').textContent.replace(/^= /,'');let f=lastIn&&document.contains(lastIn)?lastIn:$('#panel input[type=text]');
+  document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('#panel input[type=text],#labx input[type=text]'))lastIn=e.target});
+  function put(){const v=$('#cres').textContent.replace(/^= /,'');let f=lastIn&&document.contains(lastIn)&&!lastIn.disabled?lastIn:($('#ov').hidden?null:$('#labx input[type=text]:not(:disabled)'))||$('#panel input[type=text]');
     if(!/^-?[0-9]/.test(v)){$('#cmsg').textContent='Prima calcolate un risultato.';return}
     if(!f){$('#cmsg').textContent='In questa postazione non c\'è una casella in cui scrivere un numero.';return}
     f.value=v;f.focus();$('#cmsg').textContent='Risultato inserito: ora premete «Verifica».'}
@@ -1709,6 +1773,263 @@ const STRUM=(()=>{
   return{clear:()=>{clear();ex='';ans=null;show(false)},toggle}
 })();
 
+/* ---------- sezione Strumenti: «Imparo» e «Mi esercito» ---------- */
+const LAB=(()=>{
+const KEY='officina-strumenti';
+let pr={seen:{},ok:{}};try{const p=JSON.parse(localStorage.getItem(KEY));if(p)pr=Object.assign(pr,p)}catch(e){}
+const saveL=()=>{try{localStorage.setItem(KEY,JSON.stringify(pr))}catch(e){}};
+const f2=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',').replace('-','−');
+const fN=v=>N(v);
+const LV=['Base','Medio','Avanzato'];
+let cur=null; /* {id, mode:'menu'|'learn'|'ex', step, ls, lvl, ex, tries, shown, streak} */
+
+/* ================= disegni ================= */
+/* micrometro: r = lettura sulla scala (0–25), base = 0 o 25 */
+function micSvg(r,base=0){const x0=40,pm=16,y=85,e=x0+r*pm,t=((r*100)%50+50)%50;let h=`<svg viewBox="0 0 600 170" role="img" aria-label="Micrometro: scala fissa sulla bussola e tamburo graduato"><rect width="600" height="170" fill="#eef0f1"/>`;
+  h+=`<rect x="0" y="34" width="32" height="102" rx="6" fill="#5b6670"/><text x="2" y="152" font-size="11" fill="#333">micrometro ${base}–${base+25} mm</text>`;
+  h+=`<rect x="30" y="55" width="${Math.max(0,e-30)}" height="60" fill="#d9dde0" stroke="#8a9297"/><line x1="30" y1="${y}" x2="${e}" y2="${y}" stroke="#111" stroke-width="1.5"/>`;
+  for(let i=0;i<=25;i++){const x=x0+i*pm;if(x>e-1)break;h+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-(i%5?10:17)}" stroke="#111" stroke-width="1.4"/>`;if(i%5==0)h+=`<text x="${x}" y="${y-21}" font-size="12" text-anchor="middle" fill="#111" font-weight="700">${base+i}</text>`}
+  for(let i=0;i<25;i++){const x=x0+(i+.5)*pm;if(x>e-1)break;h+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+10}" stroke="#111" stroke-width="1.4"/>`}
+  h+=`<rect x="${e}" y="40" width="110" height="90" rx="4" fill="#c3c9cd" stroke="#7b848a"/><rect x="${e}" y="40" width="8" height="90" fill="#aab1b6"/>`;
+  for(let k=Math.floor(t)-7;k<=Math.ceil(t)+7;k++){const yk=y+(t-k)*7.5;if(yk<44||yk>126)continue;const m=((k%50)+50)%50;h+=`<line x1="${e}" y1="${yk}" x2="${e+(m%5?13:22)}" y2="${yk}" stroke="#111" stroke-width="1.3"/>`;if(m%5==0)h+=`<text x="${e+26}" y="${yk+4}" font-size="11" fill="#111" font-weight="700">${m}</text>`}
+  h+=`<rect x="${e+110}" y="62" width="40" height="46" rx="4" fill="#8a9297"/><text x="${e+130}" y="124" font-size="10" text-anchor="middle" fill="#333">frizione</text></svg>`;return h}
+function micParts(){return`<svg viewBox="0 0 600 230" role="img" aria-label="Le parti del micrometro"><rect width="600" height="230" fill="#eef0f1"/>
+<path d="M60 60 v120 a30 30 0 0 0 30 30 h140 a30 30 0 0 0 30 -30 v-36 h-26 v30 a10 10 0 0 1 -10 10 h-128 a10 10 0 0 1 -10 -10 v-114z" fill="#5b6670"/>
+<rect x="86" y="112" width="20" height="20" fill="#9aa3a8"/><rect x="128" y="114" width="130" height="16" fill="#b8bfc3"/>
+<rect x="256" y="98" width="110" height="48" fill="#d9dde0" stroke="#8a9297"/><rect x="366" y="90" width="100" height="64" rx="4" fill="#c3c9cd" stroke="#7b848a"/><rect x="466" y="104" width="40" height="36" rx="4" fill="#8a9297"/>
+<rect x="210" y="146" width="22" height="14" fill="#f5c400"/>
+${[['Arco',70,40],['Incudine',96,104],['Asta (vite)',190,104],['Bussola con scala fissa',310,88],['Tamburo graduato',416,80],['Frizione',486,94],['Bloccaggio',221,176]].map(([t,x,y])=>`<text x="${x}" y="${y}" font-size="13" text-anchor="middle" font-weight="700" fill="#141719">${t}</text>`).join('')}</svg>`}
+/* comparatore: tot = spostamento in mm; dev = scia colorata (spostamento dallo zero) */
+function dialSvg(tot,dev=null){const c=130,cy=128;let h=`<svg viewBox="0 0 260 320" role="img" aria-label="Comparatore: quadrante con lancetta grande e contagiri"><rect width="260" height="320" fill="#eef0f1"/>`;
+  h+=`<rect x="118" y="236" width="24" height="44" fill="#9aa3a8"/><rect x="126" y="278" width="8" height="22" fill="#6d767b"/><circle cx="130" cy="304" r="6" fill="#3b4246"/>`;
+  h+=`<circle cx="${c}" cy="${cy}" r="112" fill="#2b3234"/><circle cx="${c}" cy="${cy}" r="100" fill="#fff"/>`;
+  const pt=(a,r)=>[c+Math.sin(a)*r,cy-Math.cos(a)*r];
+  if(dev!=null&&Math.abs(dev)>.001){const a1=dev*2*Math.PI,[x1,y1]=pt(0,93),[x2,y2]=pt(a1,93);h+=`<path d="M${x1} ${y1} A93 93 0 ${Math.abs(dev)>.5?1:0} ${dev>0?1:0} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${dev>0?'#1f8a4c':'#d7261e'}" stroke-width="7" opacity=".55"/>`}
+  for(let i=0;i<100;i++){const a=i/100*2*Math.PI,[x1,y1]=pt(a,100),[x2,y2]=pt(a,i%10==0?84:i%5==0?89:93);h+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#111" stroke-width="${i%10==0?2:1}"/>`;
+    if(i%10==0){const[x,yy]=pt(a,73);h+=`<text x="${x.toFixed(1)}" y="${(yy+4).toFixed(1)}" font-size="13" font-weight="700" text-anchor="middle" fill="#111">${i}</text>`;if(i){const[x3,y3]=pt(a,58);h+=`<text x="${x3.toFixed(1)}" y="${(y3+3).toFixed(1)}" font-size="10" font-weight="700" text-anchor="middle" fill="#c0392b">${100-i}</text>`}}}
+  h+=`<text x="${c}" y="${cy+36}" font-size="9" text-anchor="middle" fill="#555">0,01 mm</text>`;
+  /* contagiri */
+  const cc=[c,cy-38];h+=`<circle cx="${cc[0]}" cy="${cc[1]}" r="22" fill="#f3f3f3" stroke="#777"/>`;for(let i=0;i<10;i++){const a=i/10*2*Math.PI;h+=`<line x1="${cc[0]+Math.sin(a)*22}" y1="${cc[1]-Math.cos(a)*22}" x2="${cc[0]+Math.sin(a)*17}" y2="${cc[1]-Math.cos(a)*17}" stroke="#111"/>`;if(i%2==0)h+=`<text x="${(cc[0]+Math.sin(a)*12).toFixed(1)}" y="${(cc[1]-Math.cos(a)*12+3).toFixed(1)}" font-size="7" text-anchor="middle" fill="#111">${i}</text>`}
+  const as=tot/10*2*Math.PI;h+=`<line x1="${cc[0]}" y1="${cc[1]}" x2="${(cc[0]+Math.sin(as)*18).toFixed(1)}" y2="${(cc[1]-Math.cos(as)*18).toFixed(1)}" stroke="#d7261e" stroke-width="2.5" stroke-linecap="round"/>`;
+  const ab=tot*2*Math.PI,[bx,by]=pt(ab,90),[tx,ty]=pt(ab+Math.PI,18);h+=`<line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#141719" stroke-width="3" stroke-linecap="round"/><circle cx="${c}" cy="${cy}" r="7" fill="#141719"/></svg>`;return h}
+/* resistore */
+const COL=[['nero','#141414'],['marrone','#7b4a1e'],['rosso','#d42a1e'],['arancio','#f08a00'],['giallo','#f5d000'],['verde','#1f9d3a'],['blu','#1e5fd0'],['viola','#7d3cc0'],['grigio','#8c8c8c'],['bianco','#f8f8f8']];
+const GOLD=['oro','#c9a227'],SILV=['argento','#b8bcc0'];
+const TOL={marrone:1,rosso:2,oro:5,argento:10};
+const hexOf=n=>(COL.find(c=>c[0]==n)||[GOLD,SILV].find(c=>c[0]==n)||[0,'#ccc'])[1];
+function resSvg(b){const xs=b.length==5?[118,143,168,193,268]:[125,155,185,268];let h=`<svg viewBox="0 0 400 140" role="img" aria-label="Resistore con fasce colorate"><rect width="400" height="140" fill="#eef0f1"/><line x1="10" y1="70" x2="95" y2="70" stroke="#9aa0a6" stroke-width="5"/><line x1="305" y1="70" x2="390" y2="70" stroke="#9aa0a6" stroke-width="5"/><rect x="90" y="38" width="220" height="64" rx="28" fill="#e6cf9e" stroke="#b49a63"/>`;
+  b.forEach((n,i)=>{h+=`<rect x="${xs[i]}" y="${i==b.length-1?40:39}" width="${i==b.length-1?14:16}" height="${i==b.length-1?60:62}" fill="${hexOf(n)}" stroke="${n=='bianco'?'#999':'none'}"/>`});return h+'</svg>'}
+const unitV=o=>o>=1e6?[o/1e6,'MΩ']:o>=1e3?[o/1e3,'kΩ']:[o,'Ω'];
+const ohmTxt=o=>{const[v,u]=unitV(o);return N(+v.toFixed(3))+' '+u};
+/* tester */
+const TP=[['OFF','off',0],['200m','Vdc',.2],['2','Vdc',2],['20','Vdc',20],['200','Vdc',200],['600','Vdc',600],['200','Vac',200],['600','Vac',600],['200','Ohm',200],['2k','Ohm',2e3],['20k','Ohm',2e4],['200k','Ohm',2e5],['2M','Ohm',2e6],['•)))','cont',0],['10A','Adc',10],['200m','Adc',.2],['20m','Adc',.02],['2m','Adc',.002]];
+const FN={off:['OFF','#d9d9d9'],Vdc:['V⎓','#ffd34d'],Vac:['V~','#ff9a3c'],Ohm:['Ω','#7fd3ff'],cont:['•)))','#b9f27c'],Adc:['A⎓','#ff8a8a']};
+const FNAME={Vdc:'tensione continua (V⎓)',Vac:'tensione alternata (V~)',Ohm:'resistenza (Ω)',cont:'continuità (•)))',Adc:'corrente continua (A⎓)'};
+const SOCK=[['10A',62],['mA',127],['COM',193],['VΩ',258]];
+function testerSvg(sel,sock,disp){const c=[160,250],pt=(a,r)=>[c[0]+Math.sin(a)*r,c[1]-Math.cos(a)*r];let h=`<svg viewBox="0 0 320 470" aria-label="Tester digitale: cliccate sul selettore e sulle boccole"><rect x="8" y="8" width="304" height="454" rx="26" fill="#f2b705"/><rect x="24" y="24" width="272" height="422" rx="16" fill="#2b2f31"/>`;
+  h+=`<rect x="50" y="42" width="220" height="74" rx="6" fill="#c9d6b8"/><text x="258" y="96" font-size="40" font-family="monospace" text-anchor="end" fill="#1c2a14">${esc(disp||'')}</text>`;
+  const groups={};TP.forEach((p,i)=>{(groups[p[1]]=groups[p[1]]||[]).push(i)});
+  for(const g in groups){const ids=groups[g],a=(ids[0]+ids[ids.length-1])/2*20*Math.PI/180,[x,y]=pt(a,120);if(g!='off')h+=`<text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" font-size="15" font-weight="800" text-anchor="middle" fill="${FN[g][1]}">${FN[g][0]}</text>`}
+  TP.forEach((p,i)=>{const a=i*20*Math.PI/180,[x,y]=pt(a,88),[x2,y2]=pt(a,70),on=sel===i;h+=`<g data-lt="${i}" role="button" tabindex="0" aria-label="${p[1]=='off'?'Spento':FN[p[1]][0]+' portata '+p[0]}" aria-pressed="${on}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" fill="${on?'#f5c400':'rgba(255,255,255,.06)'}"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" font-size="12.5" font-weight="800" text-anchor="middle" fill="${on?'#141719':FN[p[1]][1]}">${p[0]}</text></g><line x1="${x2.toFixed(1)}" y1="${y2.toFixed(1)}" x2="${pt(a,64)[0].toFixed(1)}" y2="${pt(a,64)[1].toFixed(1)}" stroke="#777"/>`});
+  const ka=(sel==null?0:sel)*20*Math.PI/180,[kx,ky]=pt(ka,52);h+=`<circle cx="${c[0]}" cy="${c[1]}" r="58" fill="#1d2022" stroke="#555" stroke-width="3"/><line x1="${c[0]}" y1="${c[1]}" x2="${kx.toFixed(1)}" y2="${ky.toFixed(1)}" stroke="#f5c400" stroke-width="7" stroke-linecap="round"/>`;
+  SOCK.forEach(([n,x])=>{const on=sock==n||n=='COM';h+=`<g data-ls="${n}" role="button" tabindex="0" aria-label="Boccola ${n}" aria-pressed="${sock==n}"><text x="${x}" y="392" font-size="13" font-weight="800" text-anchor="middle" fill="${n=='COM'?'#fff':'#ff6b5e'}">${n}</text><circle cx="${x}" cy="416" r="17" fill="${sock==n?'#f5c400':'#111'}" stroke="${n=='COM'?'#ddd':'#d7261e'}" stroke-width="4"/>${on?`<circle cx="${x}" cy="416" r="7" fill="${n=='COM'?'#141719':'#d7261e'}"/>`:''}</g>`});
+  return h+'</svg>'}
+/* chiave dinamometrica: T in N·m (20–300) */
+function wrSvg(T){const x0=90,pu=1.3,y=75,e=x0+(T-20)*pu,u=((T%10)+10)%10;let h=`<svg viewBox="0 0 640 150" role="img" aria-label="Chiave dinamometrica: scala principale sul corpo e scala fine sull'impugnatura"><rect width="640" height="150" fill="#eef0f1"/>`;
+  h+=`<circle cx="42" cy="${y}" r="30" fill="#5b6670"/><rect x="32" y="${y-10}" width="20" height="20" fill="#2b3234"/><rect x="60" y="${y-18}" width="${e-60}" height="36" fill="#d4d9dc" stroke="#8a9297"/><line x1="64" y1="${y}" x2="${e}" y2="${y}" stroke="#111" stroke-width="1.5"/>`;
+  for(let v=20;v<=300;v+=10){const x=x0+(v-20)*pu;if(x>e-1)break;h+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-(v%20?7:12)}" stroke="#111" stroke-width="1.3"/>`;if(v%20==0)h+=`<text x="${x}" y="${y-15}" font-size="9.5" text-anchor="middle" font-weight="700" fill="#111">${v}</text>`}
+  h+=`<text x="70" y="${y+14}" font-size="10" fill="#333">N·m</text>`;
+  h+=`<rect x="${e}" y="${y-28}" width="36" height="56" fill="#eceff1" stroke="#7b848a"/><rect x="${e+36}" y="${y-30}" width="130" height="60" rx="10" fill="#22272a"/>`;
+  for(let k=Math.floor(u)-3;k<=Math.ceil(u)+3;k++){const yk=y+(u-k)*10;if(yk<y-25||yk>y+25)continue;const m=((k%10)+10)%10;h+=`<line x1="${e}" y1="${yk}" x2="${e+14}" y2="${yk}" stroke="#111" stroke-width="1.3"/><text x="${e+18}" y="${yk+3.5}" font-size="10" font-weight="700" fill="#111">${m}</text>`}
+  return h+'</svg>'}
+/* tornio */
+const VT=[['Acciaio da costruzione',120],['Acciaio inox',80],['Ghisa',90],['Ottone',200],['Alluminio',300]];
+const GEARS=[45,63,90,125,180,250,355,500,710,1000,1400,2000];
+const nOf=(vt,d)=>1000*vt/(Math.PI*d);
+const gearOf=n=>{let g=GEARS[0];GEARS.forEach(x=>{if(x<=n)g=x});return g};
+function latheSvg(d,L){return`<svg viewBox="0 0 520 170" role="img" aria-label="Tornio: pezzo cilindrico nel mandrino"><rect width="520" height="170" fill="#eef0f1"/><rect x="10" y="20" width="110" height="130" rx="8" fill="#3d6e8f"/><text x="65" y="40" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">testa motrice</text><rect x="120" y="45" width="40" height="80" fill="#7b848a"/><rect x="160" y="${85-Math.min(34,d/3.5)}" width="${L?260:220}" height="${2*Math.min(34,d/3.5)}" fill="#c3c9cd" stroke="#6d767b"/><line x1="${L?440:400}" y1="${85-Math.min(34,d/3.5)}" x2="${L?440:400}" y2="${85+Math.min(34,d/3.5)}" stroke="#d7261e" stroke-width="2"/><text x="${L?452:412}" y="90" font-size="14" font-weight="800" fill="#d7261e">Ø ${d}</text>${L?`<line x1="180" y1="140" x2="${180+240}" y2="140" stroke="#141719" marker-end="url(#ar)"/><text x="300" y="158" font-size="13" text-anchor="middle" font-weight="700">L = ${L} mm</text><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>`:''}<path d="M${L?300:280} 150 l18 -${50-Math.min(34,d/3.5)+12} l18 ${50-Math.min(34,d/3.5)+12}z" fill="#f5c400" stroke="#141719"/></svg>`}
+const TORQ={M8:[25,35],M10:[49,69],M12:[86,120],M14:[135,190],M16:[210,295]};
+const torqTbl=()=>`<table class="labtbl"><caption style="text-align:left;font-weight:700;padding-bottom:4px">Coppie di serraggio (N·m, valori indicativi della tabella di officina)</caption><tr><th>Vite</th><th>Classe 8.8</th><th>Classe 10.9</th></tr>${Object.entries(TORQ).map(([k,v])=>`<tr><td>${k}</td><td>${v[0]}</td><td>${v[1]}</td></tr>`).join('')}</table>`;
+const vtTbl=()=>`<table class="labtbl"><caption style="text-align:left;font-weight:700;padding-bottom:4px">Velocità di taglio con utensile in metallo duro</caption><tr><th>Materiale</th><th>Vt (m/min)</th></tr>${VT.map(([m,v])=>`<tr><td style="text-align:left">${m}</td><td>${v}</td></tr>`).join('')}</table>`;
+const plate=(on,good)=>`<div class="gearplate" role="group" aria-label="Targhetta dei giri al minuto del tornio">${GEARS.map(g=>`<button type="button" data-lg="${g}" class="${g==good?'good':g==on?'on':''}" aria-pressed="${g==on}">${g}</button>`).join('')}</div>`;
+
+/* ================= strumenti ================= */
+const T={};
+/* ---------- micrometro ---------- */
+T.mic={name:'Micrometro centesimale',mat:'LTE · TMA',desc:'Misure precise al centesimo di millimetro.',icon:'<rect x="8" y="14" width="10" height="26" rx="3" fill="#9aa3a8"/><rect x="18" y="22" width="14" height="10" fill="#d9dde0"/><rect x="32" y="18" width="10" height="18" rx="2" fill="#f5c400"/><rect x="42" y="21" width="6" height="12" fill="#9aa3a8"/>',
+ learn:[
+  {h:'Com\'è fatto',p:'Il micrometro misura spessori e diametri esterni con la precisione di <b>0,01 mm</b> (un centesimo di millimetro). Il pezzo si stringe tra l\'<b>incudine</b> e l\'<b>asta</b>, che avanza girando il <b>tamburo</b>.',w:()=>micParts()},
+  {h:'La scala fissa',p:'Sulla bussola ci sono due file di tacche: <b>sopra la linea i millimetri interi</b>, <b>sotto la linea i mezzi millimetri</b>. Si legge l\'ultima tacca scoperta dal bordo del tamburo. Spostate il cursore e guardate.',ctl:[{k:'r',l:'Apertura del micrometro',min:0,max:24.5,step:.5,v:7}],w:S=>micSvg(+S.r),out:S=>`Scala fissa: <b>${f2(+S.r)} mm</b>${(+S.r)%1?' (si vede la tacca del mezzo millimetro sotto la linea)':''}`},
+  {h:'Il tamburo',p:'Un giro completo del tamburo fa avanzare l\'asta di <b>0,5 mm</b>. Il tamburo ha <b>50 tacche</b>: ogni tacca vale 0,5 : 50 = <b>0,01 mm</b>. Si legge la tacca allineata con la linea orizzontale della bussola.',ctl:[{k:'t',l:'Rotazione del tamburo (tacche)',min:0,max:49,step:1,v:12}],w:S=>micSvg(7+S.t/100),out:S=>`Tamburo: tacca ${S.t} → ${S.t} × 0,01 = <b>${f2(S.t/100)} mm</b>`},
+  {h:'Mettiamo insieme',p:'Misura = <b>millimetri interi</b> + <b>0,5 mm</b> se è scoperta la tacca sotto la linea + <b>tacche del tamburo × 0,01</b>.',ctl:[{k:'v',l:'Misura',min:0,max:2499,step:1,v:1287}],w:S=>micSvg(S.v/100),out:S=>{const v=S.v/100,a=Math.floor(v),hm=(v-a)>=.5?.5:0,t=Math.round((v-a-hm)*100);return`${a} mm + ${hm?'0,5 mm':'nessun mezzo mm'} + ${t} × 0,01 mm = <b>${f2(v)} mm</b>`}},
+  {h:'Come si usa bene',p:`<ul class="lablist"><li>Pulite le superfici di misura e il pezzo.</li><li>Controllate lo <b>zero</b>: chiuso, deve segnare 0,00 (o la misura del campione, per i micrometri 25–50).</li><li>Avvicinate l'asta con il tamburo, poi chiudete <b>sempre con la frizione</b> fino a 2–3 scatti: così la forza è sempre la stessa.</li><li>Tenete il micrometro perpendicolare al pezzo, mai su pezzi in movimento.</li><li>Se dovete toglierlo per leggere, bloccate l'asta con il <b>bloccaggio</b>.</li></ul>`}],
+ gen(l){const base=l==2?25:0,a=R(1,23),hm=l==0?0:R(0,1)*.5,t=R(1,49),r=a+hm+t/100,v=+(base+r).toFixed(2);
+  return{q:`Leggete la misura del micrometro${base?' <b>25–50 mm</b>':''}. Scrivete il risultato in millimetri, con due decimali.`,
+   html:()=>`<div class="labw">${micSvg(r,base)}</div><div class="labin"><label>Misura (mm)<input type="text" id="la0" inputmode="decimal" autocomplete="off" placeholder="es. 12,37"></label></div>`,
+   hint:'Prima i millimetri interi sopra la linea, poi guardate se sotto la linea c\'è una tacca dei mezzi millimetri scoperta, infine la tacca del tamburo allineata con la linea (× 0,01).',
+   check(){const x=numF($('#la0').value);if(isNaN(x))return{empty:'Scrivete la misura in millimetri, per esempio 12,37.'};const h=Math.round(x*100),g=Math.round(v*100);if(h==g)return{ok:1};
+    if(base&&h==g-2500)return{msg:'Avete letto bene la scala, ma questo micrometro parte da 25 mm: bisogna aggiungere 25 mm.'};
+    if(hm&&h==g-50)return{msg:'Avete dimenticato il mezzo millimetro: sotto la linea è scoperta la tacca dei 0,5 mm.'};
+    if(!hm&&h==g+50)return{msg:'Il mezzo millimetro non è ancora scoperto: non va aggiunto.'};
+    if(h==Math.round((base+a+hm)*100+t*10))return{msg:'Ogni tacca del tamburo vale 0,01 mm, non 0,1 mm.'};
+    if(Math.floor(x-base-hm+1e-9)!=a&&Math.abs(h-g)>=100)return{msg:'Ricontate i millimetri interi: è l\'ultima tacca scoperta sopra la linea, subito a sinistra del tamburo.'};
+    return{msg:'Controllate il tamburo: si legge la tacca che sta esattamente sulla linea orizzontale.'}},
+   sol:()=>`<ol><li>Scala fissa, millimetri interi: <b>${base+a} mm</b>${base?` (questo micrometro parte da 25 mm)`:''}.</li><li>Mezzo millimetro: ${hm?'<b>sì</b>, la tacca sotto la linea è scoperta → +0,5 mm':'<b>no</b>, la tacca sotto la linea non è scoperta'}.</li><li>Tamburo: tacca <b>${t}</b> → ${t} × 0,01 = ${f2(t/100)} mm.</li></ol><p>Misura: ${base+a}${hm?' + 0,5':''} + ${f2(t/100)} = <b>${f2(v)} mm</b>.</p>`}}};
+/* ---------- comparatore ---------- */
+T.cmp={name:'Comparatore',mat:'LTE · TMA',desc:'Controlla di quanto un pezzo è più alto o più basso del campione.',icon:'<circle cx="28" cy="24" r="17" fill="#fff" stroke="#9aa3a8" stroke-width="3"/><line x1="28" y1="24" x2="38" y2="14" stroke="#141719" stroke-width="3"/><rect x="25" y="41" width="6" height="10" fill="#9aa3a8"/>',
+ learn:[
+  {h:'Com\'è fatto',p:'Il comparatore non misura una dimensione intera: misura uno <b>spostamento</b> del tastatore. Si usa per confrontare un pezzo con un campione, controllare planarità e centrature. <ul class="lablist"><li><b>Lancetta grande</b>: ogni tacca vale <b>0,01 mm</b>, un giro intero = 1 mm.</li><li><b>Contagiri</b> (quadrante piccolo): conta i millimetri interi.</li><li><b>Ghiera</b>: si ruota per portare lo zero sotto la lancetta (azzeramento).</li><li><b>Tastatore</b>: tocca il pezzo.</li></ul>',w:()=>dialSvg(0)},
+  {h:'Leggere uno spostamento',p:'Spostamento = <b>millimetri del contagiri</b> + <b>tacche della lancetta grande × 0,01</b>. Muovete il cursore: il tastatore sale e le lancette girano.',ctl:[{k:'v',l:'Spostamento del tastatore (centesimi)',min:0,max:500,step:1,v:137}],w:S=>dialSvg(S.v/100),out:S=>{const v=S.v/100;return`Contagiri: ${Math.floor(v)} mm · lancetta grande: ${Math.round((v-Math.floor(v))*100)} tacche → <b>${f2(v)} mm</b>`}},
+  {h:'Più o meno: lo scostamento',p:'Di solito si <b>azzera</b> il comparatore su un campione. Poi, sul pezzo: se la lancetta gira in <b>senso orario</b> il pezzo è più alto (+), se gira in <b>senso antiorario</b> è più basso (−). Per il meno si leggono i <b>numeri rossi</b>.',ctl:[{k:'d',l:'Scostamento (centesimi)',min:-60,max:60,step:1,v:-23}],w:S=>dialSvg(S.d/100,S.d/100),out:S=>`Scostamento: <b>${S.d>0?'+':''}${f2(S.d/100)} mm</b> → il pezzo è ${S.d>0?'più alto':S.d<0?'più basso':'uguale al'} campione`},
+  {h:'È in tolleranza?',p:'Se il disegno dice per esempio <b>40 ± 0,05 mm</b>, il pezzo va bene quando lo scostamento è tra −0,05 e +0,05 mm. Fuori da questo intervallo il pezzo è <b>non conforme</b>.'},
+  {h:'Come si usa bene',p:`<ul class="lablist"><li>Montate il comparatore su un supporto rigido (base magnetica o stativo).</li><li>Il tastatore deve essere <b>perpendicolare</b> alla superficie.</li><li>Date un piccolo <b>precarico</b> (circa mezzo giro), poi azzerate con la ghiera.</li><li>Fate scorrere il pezzo piano, senza urti al tastatore.</li></ul>`}],
+ gen(l){if(l==0){const a=R(0,4),t=R(1,99),v=a+t/100;return{q:'Il comparatore era a zero. Il tastatore è salito: leggete lo <b>spostamento totale</b> in millimetri.',html:()=>`<div class="labw tall">${dialSvg(v)}</div><div class="labin"><label>Spostamento (mm)<input type="text" id="la0" inputmode="decimal" autocomplete="off" placeholder="es. 2,35"></label></div>`,hint:'Il contagiri (quadrante piccolo) dà i millimetri interi; la lancetta grande i centesimi.',
+    check(){const x=numF($('#la0').value);if(isNaN(x))return{empty:'Scrivete lo spostamento in mm, per esempio 2,35.'};const h=Math.round(x*100);if(h==Math.round(v*100))return{ok:1};if(h==t)return{msg:'Avete letto solo la lancetta grande: aggiungete i millimetri del contagiri.'};if(h==t*10)return{msg:'Ogni tacca della lancetta grande vale 0,01 mm.'};if(h%100==t)return{msg:'I centesimi sono giusti: ricontrollate il contagiri.'};return{msg:'Ricontrollate la lancetta grande: quale tacca indica?'}},
+    sol:()=>`<ol><li>Contagiri: <b>${a} mm</b>.</li><li>Lancetta grande: <b>${t}</b> tacche → ${f2(t/100)} mm.</li></ol><p>Spostamento: ${a} + ${f2(t/100)} = <b>${f2(v)} mm</b>.</p>`}}
+  const dv=l==1?(R(0,1)?1:-1)*R(3,85)/100:(R(0,1)?1:-1)*R(1,8)/100,nom=R(20,80),tol=R(2,5)/100,okp=Math.abs(dv)<=tol+1e-9;
+  return{q:l==1?'Il comparatore è stato azzerato su un pezzo campione. Ora, sul pezzo da controllare, la lancetta si è spostata come vedete (la scia colorata mostra il verso). Scrivete lo <b>scostamento con il segno</b> (+ o −).':`Il disegno chiede <b>${nom} ± ${f2(tol)} mm</b>. Il comparatore è stato azzerato su un blocchetto di ${nom},00 mm. Leggete lo scostamento del pezzo e decidete se è conforme.`,
+   html:()=>`<div class="labw tall">${dialSvg(dv,dv)}</div><div class="labin"><label>Scostamento (mm)<input type="text" id="la0" inputmode="decimal" autocomplete="off" placeholder="es. −0,12"></label>${l==2?`<label>Esito<select id="la1"><option value="">scegliete…</option><option value="si">Conforme</option><option value="no">Non conforme</option></select></label>`:''}</div>`,
+   hint:'Verde = la lancetta ha girato in senso orario (+). Rosso = senso antiorario (−): leggete i numeri rossi.',
+   check(){const x=numF($('#la0').value);if(isNaN(x))return{empty:'Scrivete lo scostamento con il segno, per esempio −0,12.'};if(l==2&&!$('#la1').value)return{empty:'Scegliete anche l\'esito: conforme o non conforme.'};const h=Math.round(x*100),g=Math.round(dv*100);
+    if(h!=g){if(h==-g)return{msg:'Il valore è giusto ma il segno no: guardate il verso della scia (verde orario = +, rossa antioraria = −).'};if(Math.abs(h)==100-Math.abs(g))return{msg:'Avete letto i numeri neri: quando la lancetta gira in senso antiorario si leggono i numeri rossi.'};return{msg:'Ricontate le tacche dallo zero fino alla lancetta: ognuna vale 0,01 mm.'}}
+    if(l==2&&(($('#la1').value=='si')!=okp))return{msg:`Lo scostamento è giusto, ma l'esito no: la tolleranza ammessa va da −${f2(tol)} a +${f2(tol)} mm.`};return{ok:1}},
+   sol:()=>`<p>La lancetta ha girato in senso ${dv>0?'<b>orario</b>: il pezzo è più alto del campione (+)':'<b>antiorario</b>: il pezzo è più basso del campione (−); si leggono i numeri rossi'}. Tacche: ${Math.abs(Math.round(dv*100))} → scostamento <b>${dv>0?'+':''}${f2(dv)} mm</b>.</p>${l==2?`<p>Misura del pezzo: ${nom} ${dv>0?'+':'−'} ${f2(Math.abs(dv))} = <b>${f2(nom+dv)} mm</b>. Limiti ammessi: da ${f2(nom-tol)} a ${f2(nom+tol)} mm → <b>${okp?'conforme':'non conforme'}</b>.</p>`:''}`}}};
+/* ---------- resistori ---------- */
+const dig=n=>COL[n][0];
+function resPick(l){if(l==2){const a=R(1,9),b=R(0,9),c=R(0,9),m=R(0,3),tl=pick(['marrone','rosso']);return{bands:[dig(a),dig(b),dig(c),dig(m),tl],val:(a*100+b*10+c)*10**m,tol:TOL[tl]}}
+  const a=R(1,9),b=R(0,9),mi=l==1?R(-1,5):R(0,4),mb=mi==-1?'oro':dig(mi);return{bands:[dig(a),dig(b),mb,'oro'],val:+((a*10+b)*10**mi).toFixed(2),tol:5}}
+const resWhy=o=>{const b=o.bands,n=b.length==5?3:2,ds=b.slice(0,n).map(x=>COL.findIndex(c=>c[0]==x)),m=b[n];return`<ol>${ds.map((d,i)=>`<li>${i+1}ª fascia <span class="swatch" style="background:${hexOf(b[i])}"></span>${b[i]} → <b>${d}</b></li>`).join('')}<li>Moltiplicatore <span class="swatch" style="background:${hexOf(m)}"></span>${m} → ${m=='oro'?'× 0,1':m=='argento'?'× 0,01':`× ${10**COL.findIndex(c=>c[0]==m)} (${COL.findIndex(c=>c[0]==m)} zeri)`}</li><li>Tolleranza <span class="swatch" style="background:${hexOf(b[b.length-1])}"></span>${b[b.length-1]} → ± ${TOL[b[b.length-1]]} %</li></ol><p>Valore: <b>${ohmTxt(o.val)}</b> ± ${o.tol} %.</p>`};
+T.res={name:'Codice colori dei resistori',mat:'TEEA',desc:'Leggere il valore di un resistore dalle fasce colorate.',icon:'<line x1="4" y1="28" x2="52" y2="28" stroke="#9aa0a6" stroke-width="3"/><rect x="13" y="18" width="30" height="20" rx="9" fill="#e6cf9e"/><rect x="18" y="18" width="4" height="20" fill="#7b4a1e"/><rect x="25" y="18" width="4" height="20" fill="#141414"/><rect x="32" y="18" width="4" height="20" fill="#d42a1e"/><rect x="38" y="18" width="3" height="20" fill="#c9a227"/>',
+ learn:[
+  {h:'A cosa serve',p:'Il resistore limita la corrente in un circuito. Il suo valore si misura in <b>ohm (Ω)</b>; 1 kΩ = 1000 Ω, 1 MΩ = 1 000 000 Ω. Il valore è scritto con <b>fasce colorate</b>.',w:()=>resSvg(['marrone','nero','rosso','oro'])},
+  {h:'Da che parte si legge',p:'Si tiene a <b>destra</b> la fascia d\'oro o d\'argento (la tolleranza), che è un po\' staccata dalle altre. Poi si legge da sinistra: <b>1ª cifra, 2ª cifra, moltiplicatore</b> (quanti zeri), tolleranza.'},
+  {h:'I colori',p:`<table class="labtbl"><tr><th>Colore</th><th>Cifra</th><th>Moltiplicatore</th></tr>${COL.map(([n,c],i)=>`<tr><td style="text-align:left"><span class="swatch" style="background:${c}"></span>${n}</td><td>${i}</td><td>× ${(10**i).toLocaleString('it-IT')}</td></tr>`).join('')}<tr><td style="text-align:left"><span class="swatch" style="background:${GOLD[1]}"></span>oro</td><td>–</td><td>× 0,1 · tolleranza ± 5 %</td></tr><tr><td style="text-align:left"><span class="swatch" style="background:${SILV[1]}"></span>argento</td><td>–</td><td>× 0,01 · tolleranza ± 10 %</td></tr></table><p>Per ricordarli: <b>N</b>on <b>M</b>angiare <b>R</b>ape <b>A</b>rrosto, <b>G</b>iovedì <b>V</b>enerdì <b>B</b>evi <b>V</b>ino <b>G</b>rigio <b>B</b>ianco (nero, marrone, rosso, arancio, giallo, verde, blu, viola, grigio, bianco).</p>`},
+  {h:'Provate voi',p:'Scegliete i colori e guardate come cambia il valore.',ctl:[{k:'a',l:'1ª fascia',sel:COL.slice(1).map(c=>c[0]),v:'giallo'},{k:'b',l:'2ª fascia',sel:COL.map(c=>c[0]),v:'viola'},{k:'m',l:'Moltiplicatore',sel:[...COL.slice(0,7).map(c=>c[0]),'oro'],v:'rosso'}],w:S=>resSvg([S.a,S.b,S.m,'oro']),out:S=>{const a=COL.findIndex(c=>c[0]==S.a),b=COL.findIndex(c=>c[0]==S.b),m=S.m=='oro'?-1:COL.findIndex(c=>c[0]==S.m),v=+((a*10+b)*10**m).toFixed(2);return`${a}${b} × ${m<0?'0,1':(10**m).toLocaleString('it-IT')} = <b>${ohmTxt(v)}</b> ± 5 %`}},
+  {h:'Cinque fasce',p:'I resistori di precisione hanno <b>5 fasce</b>: tre cifre, moltiplicatore e tolleranza (marrone ± 1 %, rosso ± 2 %). Esempio: giallo, viola, nero, marrone, marrone = 470 × 10 = <b>4,7 kΩ ± 1 %</b>.',w:()=>resSvg(['giallo','viola','nero','marrone','marrone'])}],
+ gen(l){const o=resPick(l);
+  if(l==1)return{q:`Dovete preparare un resistore da <b>${ohmTxt(o.val)} ± 5 %</b>. Scegliete il colore di ogni fascia.`,
+   html:()=>`<div class="labw" id="labres">${resSvg(['marrone','nero','nero','oro'])}</div><div class="bandpick">${['1ª cifra','2ª cifra','Moltiplicatore','Tolleranza'].map((t,i)=>`<label>${t}<select id="lb${i}" data-lrb>${(i==3?['oro','argento','marrone','rosso']:i==2?[...COL.map(c=>c[0]),'oro','argento']:COL.map(c=>c[0])).map(n=>`<option ${n==(['marrone','nero','nero','oro'][i])?'selected':''}>${n}</option>`).join('')}</select></label>`).join('')}</div>`,
+   hint:'Scrivete il valore in ohm, prendete le prime due cifre e contate quanti zeri restano: quello è il moltiplicatore. Se il valore ha la virgola (es. 4,7 Ω) il moltiplicatore è oro (× 0,1).',
+   check(){const b=[0,1,2,3].map(i=>$('#lb'+i).value);if(b.join()==o.bands.join())return{ok:1};if(b[0]!=o.bands[0]||b[1]!=o.bands[1])return{msg:'Le prime due fasce sono le prime due cifre del valore in ohm: ricontrollatele.'};if(b[2]!=o.bands[2])return{msg:'Le cifre sono giuste. Il moltiplicatore indica quanti zeri seguono le due cifre (oro = × 0,1).'};return{msg:'Per ± 5 % la fascia di tolleranza è oro.'}},
+   sol:()=>`<div class="labw">${resSvg(o.bands)}</div>${resWhy(o)}`};
+  return{q:`Leggete il valore del resistore${l==2?' a 5 fasce e la sua tolleranza':''}. La fascia di tolleranza è a destra.`,
+   html:()=>`<div class="labw">${resSvg(o.bands)}</div><div class="labin"><label>Valore<input type="text" id="la0" inputmode="decimal" autocomplete="off" placeholder="es. 4,7"></label><label>Unità<select id="la1"><option>Ω</option><option>kΩ</option><option>MΩ</option></select></label>${l==2?`<label>Tolleranza<select id="la2"><option value="">scegliete…</option><option>1</option><option>2</option><option>5</option><option>10</option></select></label>`:''}</div>`,
+   hint:'Cifre, poi moltiplicatore (quanti zeri), poi la tolleranza. Ricordate: 1000 Ω = 1 kΩ.',
+   check(){const x=numF($('#la0').value);if(isNaN(x))return{empty:'Scrivete il valore e scegliete l\'unità.'};if(l==2&&!$('#la2').value)return{empty:'Scegliete anche la tolleranza.'};const u={'Ω':1,'kΩ':1e3,'MΩ':1e6}[$('#la1').value],h=x*u,g=o.val,eq=(p,q)=>Math.abs(p-q)<=Math.abs(q)*1e-6+1e-9;
+    if(!eq(h,g)){if(eq(x,g))return{msg:`Il numero in ohm è giusto, ma avete scelto ${$('#la1').value}: o scrivete ${N(g)} Ω o convertite in kΩ/MΩ.`};if(eq(h,g*10)||eq(h,g/10))return{msg:'Le cifre sono giuste: ricontrollate il moltiplicatore (la fascia dopo le cifre indica quanti zeri).'};if(eq(x*u,g)===false&&eq(x,g/1e3)&&u==1)return{msg:'Il valore che avete scritto è in kΩ: cambiate l\'unità.'};return{msg:'Ricontrollate le cifre: nero 0, marrone 1, rosso 2, arancio 3, giallo 4, verde 5, blu 6, viola 7, grigio 8, bianco 9.'}}
+    if(l==2&&+$('#la2').value!=o.tol)return{msg:'Valore giusto! La tolleranza no: marrone ± 1 %, rosso ± 2 %, oro ± 5 %, argento ± 10 %.'};return{ok:1}},
+   sol:()=>resWhy(o)}}};
+/* ---------- tester ---------- */
+const SCN=[{q:'la tensione di una pila stilo AA',f:'Vdc',v:1.5,d:'1.552'},{q:'la tensione di una batteria da 9 V',f:'Vdc',v:9,d:'9.21'},{q:'la tensione della batteria di un\'auto (12 V)',f:'Vdc',v:12.6,d:'12.64'},{q:'l\'uscita di un alimentatore da 24 V continui',f:'Vdc',v:24,d:'24.1'},{q:'la tensione della presa di corrente (230 V)',f:'Vac',v:230,d:'231'},{q:'l\'uscita di un trasformatore da 12 V alternati',f:'Vac',v:12,d:'12.3'},
+  {q:'un resistore da 470 Ω',f:'Ohm',v:470,d:'.468'},{q:'un resistore da 4,7 kΩ',f:'Ohm',v:4700,d:'4.69'},{q:'un resistore da 100 Ω',f:'Ohm',v:100,d:'99.6'},{q:'un resistore da 56 kΩ',f:'Ohm',v:56000,d:'55.8'},{q:'se un fusibile è integro (passa corrente o no)',f:'cont',v:0,d:'0.3'},{q:'se un cavo è interrotto',f:'cont',v:0,d:'0.5'},
+  {q:'la corrente che passa in un LED (circa 15 mA)',f:'Adc',v:.015,d:'15.2'},{q:'la corrente assorbita da un motorino (circa 150 mA)',f:'Adc',v:.15,d:'148'},{q:'la corrente di una lampada da auto (circa 3 A)',f:'Adc',v:3,d:'3.02'}];
+const rngOk=s=>{if(s.f=='cont')return TP.map((p,i)=>i).filter(i=>TP[i][1]=='cont');const c=TP.map((p,i)=>[p,i]).filter(([p])=>p[1]==s.f&&p[2]>=s.v).sort((a,b)=>a[0][2]-b[0][2]);return c.length?[c[0][1]]:[]};
+const sockOf=s=>s.f=='Adc'?(s.v>.2?'10A':'mA'):'VΩ';
+const connOf=s=>s.f=='Adc'?'ser':(s.f=='Ohm'||s.f=='cont')?'off':'par';
+const CONN={par:'in parallelo, ai capi del componente',ser:'in serie, aprendo il circuito',off:'a circuito spento, sul componente scollegato'};
+T.tst={name:'Tester (multimetro)',mat:'TEEA · TTIM',desc:'Scegliere funzione, portata e boccole per misurare in sicurezza.',icon:'<rect x="14" y="6" width="28" height="44" rx="5" fill="#f2b705"/><rect x="18" y="10" width="20" height="9" fill="#c9d6b8"/><circle cx="28" cy="31" r="7" fill="#1d2022"/><line x1="28" y1="31" x2="28" y2="25" stroke="#f5c400" stroke-width="2"/>',
+ learn:[
+  {h:'Com\'è fatto',p:'Il tester digitale ha un <b>display</b>, un <b>selettore rotante</b> per scegliere che cosa misurare e con quale <b>portata</b>, e le <b>boccole</b> per i puntali: il nero va sempre in <b>COM</b>, il rosso cambia boccola a seconda della misura. Cliccate sulle posizioni del selettore per vedere a cosa servono.',tester:1},
+  {h:'Le funzioni',p:`<ul class="lablist"><li><b>V⎓</b> tensione continua: pile, batterie, alimentatori.</li><li><b>V~</b> tensione alternata: prese di corrente, trasformatori.</li><li><b>A⎓</b> corrente: quanta corrente passa in un circuito.</li><li><b>Ω</b> resistenza: resistori, avvolgimenti.</li><li><b>•)))</b> continuità: suona se il circuito non è interrotto (fusibili, cavi).</li></ul>`},
+  {h:'La portata',p:'La portata è il valore massimo che si può misurare in quella posizione. Si sceglie <b>la portata più piccola che contiene il valore</b>: così la misura è più precisa. Se la portata è troppo piccola il display mostra <b>«1»</b> a sinistra: è <b>fuori scala</b>, bisogna salire di portata. Se non sapete il valore, partite dalla portata più alta.'},
+  {h:'Boccole e collegamento',p:`<ul class="lablist"><li><b>Tensione</b>: rosso in <b>VΩ</b>, tester <b>in parallelo</b> ai capi del componente.</li><li><b>Resistenza e continuità</b>: rosso in <b>VΩ</b>, con il circuito <b>spento</b> e il componente scollegato.</li><li><b>Corrente</b>: rosso in <b>mA</b> (fino a 200 mA) o in <b>10A</b>; il tester va <b>in serie</b>, aprendo il circuito.</li></ul>`},
+  {h:'Sicurezza',p:`<ul class="lablist"><li>Mai misurare una tensione con il puntale nella boccola <b>A</b> o <b>mA</b>: è un cortocircuito e si brucia il fusibile (o peggio).</li><li>Cambiate funzione con i puntali <b>staccati</b> dal circuito.</li><li>Controllate che puntali e cavi siano integri; tenete le dita dietro le protezioni.</li><li>Sulla rete 230 V lavorate solo con l'insegnante e con un tester adatto (categoria CAT II o superiore).</li></ul>`}],
+ gen(l){const s=pick(SCN),good=rngOk(s),sk=sockOf(s),cn=connOf(s);let sel=null,sock=null,done=false;
+  const view=()=>testerSvg(sel,sock,done?s.d:(sel==null||TP[sel][1]=='off'?'':'0.00'));
+  return{q:`Dovete misurare <b>${s.q}</b>. ${l==0?'Girate il selettore sulla <b>funzione</b> giusta.':l==1?'Girate il selettore sulla <b>funzione</b> e sulla <b>portata</b> giuste.':'Scegliete <b>funzione</b>, <b>portata</b>, la <b>boccola</b> del puntale rosso e come collegate il tester.'} Cliccate sul disegno.`,
+   html:()=>`<div class="labw tall" id="labtst">${view()}</div>${l==2?`<div class="labin"><label>Collegamento<select id="la1"><option value="">scegliete…</option>${Object.entries(CONN).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></label></div>`:''}`,
+   on(e){const a=e.target.closest('[data-lt],[data-ls]');if(!a)return;if(a.dataset.lt!=null)sel=+a.dataset.lt;else if(a.dataset.ls!='COM')sock=a.dataset.ls;$('#labtst').innerHTML=view()},
+   hint:l==0?'Pila e batteria: continua. Presa e trasformatore: alternata. Resistori: Ω. Fusibili e cavi: continuità. Corrente: A.':'La portata giusta è la più piccola che contiene il valore da misurare.',
+   check(){if(sel==null||TP[sel][1]=='off')return{empty:'Girate il selettore: cliccate su una posizione intorno alla manopola.'};const p=TP[sel];
+    if(p[1]!=s.f)return{msg:s.f=='Vac'?'Qui la tensione è alternata: serve V~.':s.f=='Vdc'?'Pile, batterie e alimentatori danno tensione continua: serve V⎓.':s.f=='Ohm'?'Per il valore di un resistore serve la funzione Ω.':s.f=='cont'?'Per sapere se un fusibile o un cavo è interrotto si usa la continuità •))).':'Per misurare una corrente serve la funzione A⎓.'};
+    if(l>=1&&!good.includes(sel)){if(s.f!='cont'&&p[2]<s.v)return{msg:'Portata troppo piccola: il display segnerebbe «1» (fuori scala). Scegliete una portata più alta.'};return{msg:'Funziona, ma la portata è troppo grande e perdete precisione: scegliete la più piccola che contiene il valore.'}}
+    if(l==2){if(!sock)return{empty:'Cliccate anche la boccola dove mettete il puntale rosso.'};if(!$('#la1').value)return{empty:'Scegliete anche come collegate il tester.'};if(sock!=sk)return{msg:sk=='VΩ'?'Per tensioni e resistenze il puntale rosso va nella boccola VΩ (mai in A o mA!).':sk=='mA'?'Per correnti fino a 200 mA il puntale rosso va nella boccola mA.':'Per correnti di alcuni ampere il puntale rosso va nella boccola 10A.'};if($('#la1').value!=cn)return{msg:cn=='ser'?'L\'amperometro va in serie: la corrente deve passare dentro il tester.':cn=='par'?'Il voltmetro si collega in parallelo, ai due capi del componente.':'Resistenza e continuità si misurano a circuito spento: il tester usa la sua pila.'}}
+    done=true;$('#labtst').innerHTML=view();return{ok:1}},
+   sol:()=>{const g=TP[good[0]];return`<ul><li>Funzione: <b>${FNAME[s.f]}</b>.</li>${s.f!='cont'?`<li>Portata: <b>${g[0]}</b> → è la più piccola che contiene ${s.f=='Ohm'?ohmTxt(s.v):s.f=='Adc'?(s.v<1?N(s.v*1000)+' mA':N(s.v)+' A'):N(s.v)+' V'}.</li>`:''}<li>Boccole: nero in COM, rosso in <b>${sk}</b>.</li><li>Collegamento: <b>${CONN[cn]}</b>.</li></ul>`}}}};
+/* ---------- tornio ---------- */
+T.lat={name:'Tornio: giri e marcia',mat:'TMA · LTE',desc:'Calcolare i giri del mandrino e scegliere la velocità sulla targhetta.',icon:'<rect x="4" y="12" width="14" height="32" rx="2" fill="#3d6e8f"/><rect x="18" y="20" width="8" height="16" fill="#9aa3a8"/><rect x="26" y="23" width="24" height="10" fill="#d9dde0"/><path d="M36 44l5-10 5 10z" fill="#f5c400"/>',
+ learn:[
+  {h:'La velocità di taglio',p:`La <b>velocità di taglio Vt</b> è la velocità con cui la superficie del pezzo scorre davanti all'utensile, in metri al minuto. Dipende dal <b>materiale</b> del pezzo e dall'<b>utensile</b>: si legge nelle tabelle.${vtTbl()}`},
+  {h:'Dai metri al minuto ai giri',p:'Il tornio però si regola in <b>giri al minuto</b>. La formula è <b>n = 1000 · Vt / (π · D)</b>, con D diametro in millimetri (il 1000 trasforma i metri in millimetri). Più il pezzo è grosso, meno giri servono.',ctl:[{k:'d',l:'Diametro D (mm)',min:10,max:150,step:1,v:40},{k:'m',l:'Materiale',sel:VT.map(v=>v[0]),v:VT[0][0]}],w:S=>latheSvg(S.d),out:S=>{const vt=VT.find(v=>v[0]==S.m)[1];return`n = 1000 × ${vt} / (π × ${S.d}) = <b>${Math.round(nOf(vt,S.d))} giri/min</b>`}},
+  {h:'La targhetta',p:'Il tornio ha solo alcune velocità, scritte sulla targhetta. Si sceglie <b>quella immediatamente inferiore</b> al valore calcolato: così non si supera la velocità di taglio e l\'utensile dura di più.',ctl:[{k:'d',l:'Diametro D (mm)',min:10,max:150,step:1,v:40}],w:S=>latheSvg(S.d),out:S=>{const n=nOf(120,S.d),g=gearOf(n);return`Acciaio (120 m/min): n = ${Math.round(n)} giri/min → sulla targhetta si sceglie <b>${g}</b>${plate(null,g)}`}},
+  {h:'Il tempo di tornitura',p:'Il tempo per una passata è <b>T = L / (a · n)</b>: L lunghezza in mm, a <b>avanzamento</b> in mm per giro, n giri scelti sulla targhetta. Il risultato è in <b>minuti</b>. Esempio: L = 120 mm, a = 0,2 mm/giro, n = 710 → T = 120 / (0,2 × 710) = 0,85 min (circa 51 secondi).'},
+  {h:'Sicurezza al tornio',p:`<ul class="lablist"><li>Occhiali sempre; capelli raccolti, niente sciarpe, braccialetti o maniche larghe.</li><li><b>Niente guanti</b> vicino al mandrino che gira: possono essere trascinati.</li><li>Togliete <b>sempre</b> la chiave dal mandrino prima di avviare.</li><li>I trucioli si tolgono a macchina ferma, con l'uncino, mai con le mani.</li></ul>`}],
+ gen(l){const [m,vt]=pick(VT),d=R(16,140),n=nOf(vt,d),g=gearOf(n),L=R(5,30)*10,a=pick([.1,.15,.2,.25,.3]),Tm=L/(a*g);let sel=null;
+  return{q:`Dovete tornire un pezzo di <b>${m.toLowerCase()}</b> con diametro <b>D = ${d} mm</b>${l==2?`, lunghezza <b>L = ${L} mm</b> e avanzamento <b>a = ${N(a)} mm/giro</b>`:''}. ${l==0?'Calcolate i <b>giri al minuto</b> del mandrino.':l==1?'Calcolate i giri e scegliete la velocità sulla targhetta.':'Calcolate i giri, scegliete la velocità sulla targhetta e calcolate il tempo di una passata.'}`,
+   html:()=>`<div class="labw">${latheSvg(d,l==2?L:0)}</div>${vtTbl()}<div class="labin"><label>Giri calcolati (giri/min)<input type="text" id="la0" inputmode="decimal" autocomplete="off" placeholder="es. 955"></label>${l==2?`<label>Tempo (minuti)<input type="text" id="la2" inputmode="decimal" autocomplete="off" placeholder="es. 0,85"></label>`:''}</div>${l>=1?`<p style="margin:10px 0 0;font-weight:700">Targhetta del tornio: cliccate la velocità da usare</p><div id="labplate">${plate(sel)}</div>`:''}`,
+   on(e){const b=e.target.closest('[data-lg]');if(!b)return;sel=+b.dataset.lg;$('#labplate').innerHTML=plate(sel)},
+   hint:'n = 1000 × Vt / (π × D). La Vt si prende dalla tabella. Potete usare la calcolatrice.',
+   check(){const x=numF($('#la0').value);if(isNaN(x))return{empty:'Scrivete i giri al minuto calcolati.'};const ok=Math.abs(x-n)<=n*.015+1;
+    if(!ok){if(Math.abs(x-n/1000)<=n/1000*.02+.05)return{msg:'Manca il 1000: la Vt è in metri al minuto, il diametro in millimetri.'};if(Math.abs(x-n*2)<=n*.03)return{msg:'Avete usato il raggio: nella formula c\'è il diametro D.'};if(Math.abs(x-1000*vt/d)<=1000*vt/d*.02)return{msg:'Avete dimenticato π (3,14) al denominatore.'};return{msg:`Rifate il calcolo: n = 1000 × ${vt} / (π × ${d}). Controllate di aver preso la Vt giusta per ${m.toLowerCase()}.`}}
+    if(l>=1){if(sel==null)return{empty:'Cliccate sulla targhetta la velocità da usare.'};if(sel!=g)return{msg:sel>n?'Questa velocità è più alta di quella calcolata: si sceglie quella immediatamente inferiore.':'Si sceglie la velocità più vicina tra quelle inferiori al valore calcolato.'}}
+    if(l==2){const t=numF($('#la2').value);if(isNaN(t))return{empty:'Scrivete il tempo in minuti.'};if(Math.abs(t-Tm)>Tm*.03+.01){if(Math.abs(t-L/(a*n))<=Tm*.03+.01)return{msg:'Nel tempo si usano i giri scelti sulla targhetta, non quelli calcolati.'};if(Math.abs(t-Tm*60)<=Tm*60*.03)return{msg:'Questo è in secondi: il risultato della formula è in minuti.'};return{msg:`T = L / (a × n) = ${L} / (${N(a)} × ${g}).`}}}
+    return{ok:1}},
+   sol:()=>`<ol><li>Dalla tabella: ${m} → Vt = <b>${vt} m/min</b>.</li><li>n = 1000 × ${vt} / (π × ${d}) = <b>${Math.round(n)} giri/min</b>.</li>${l>=1?`<li>Targhetta: la velocità immediatamente inferiore è <b>${g} giri/min</b>.</li>`:''}${l==2?`<li>T = ${L} / (${N(a)} × ${g}) = <b>${f2(Tm)} min</b> (circa ${Math.round(Tm*60)} secondi).</li>`:''}</ol>`}}};
+/* ---------- chiave dinamometrica ---------- */
+T.wr={name:'Chiave dinamometrica',mat:'TTIM · LTE',desc:'Leggere, impostare e usare la coppia di serraggio giusta.',icon:'<circle cx="12" cy="28" r="8" fill="#5b6670"/><rect x="18" y="24" width="20" height="8" fill="#d4d9dc"/><rect x="38" y="22" width="14" height="12" rx="3" fill="#22272a"/>',
+ learn:[
+  {h:'A cosa serve',p:'Serve a stringere viti e dadi con la <b>coppia</b> giusta, in newton per metro (N·m). Troppo poco: il bullone si allenta. Troppo: si rompe la vite o si danneggia il pezzo. Quando si raggiunge la coppia impostata, la chiave fa <b>clic</b>.'},
+  {h:'Leggere la regolazione',p:'Sul corpo c\'è la <b>scala principale</b> (tacche ogni 10 N·m). Sull\'impugnatura c\'è la <b>scala fine</b> da 0 a 9 (1 N·m per tacca). Coppia = ultima tacca scoperta del corpo + tacca dell\'impugnatura allineata con la linea.',ctl:[{k:'t',l:'Coppia impostata (N·m)',min:20,max:300,step:1,v:86}],w:S=>wrSvg(+S.t),out:S=>`${Math.floor(S.t/10)*10} N·m sul corpo + ${S.t%10} sull'impugnatura = <b>${S.t} N·m</b>`},
+  {h:'Che coppia usare',p:`La coppia dipende dalla <b>misura</b> della vite e dalla sua <b>classe di resistenza</b>, stampata sulla testa (8.8, 10.9…). Si legge nella tabella.${torqTbl()}`},
+  {h:'Come si usa bene',p:`<ul class="lablist"><li>Sbloccate l'impugnatura, giratela fino alla coppia voluta, poi bloccatela.</li><li>Tirate <b>lentamente</b> e in modo costante, tenendo la chiave dall'impugnatura, perpendicolare alla vite.</li><li>Fermatevi <b>al primo clic</b>: continuare a tirare supera la coppia.</li><li>Serve solo per <b>serrare</b>, mai per svitare.</li><li>A fine lavoro riportatela al valore minimo della scala, così la molla non si affatica.</li></ul>`}],
+ gen(l){if(l==0){const t=R(20,300);return{q:'Leggete la coppia impostata sulla chiave dinamometrica, in N·m.',html:()=>`<div class="labw">${wrSvg(t)}</div><div class="labin"><label>Coppia (N·m)<input type="text" id="la0" inputmode="numeric" autocomplete="off" placeholder="es. 86"></label></div>`,hint:'Ultima tacca scoperta sul corpo (decine) + tacca dell\'impugnatura sulla linea (unità).',
+    check(){const x=numF($('#la0').value);if(isNaN(x))return{empty:'Scrivete la coppia in N·m.'};if(Math.round(x)==t)return{ok:1};if(Math.floor(x/10)==Math.floor(t/10))return{msg:'Le decine sono giuste: ricontrollate la tacca dell\'impugnatura sulla linea.'};if(x%10==t%10)return{msg:'Le unità sono giuste: ricontrollate l\'ultima tacca scoperta sul corpo.'};return{msg:'Leggete prima il corpo (ogni tacca 10 N·m, numeri ogni 20) e poi l\'impugnatura.'}},
+    sol:()=>`<p>Sul corpo l'ultima tacca scoperta è <b>${Math.floor(t/10)*10} N·m</b>; sull'impugnatura è allineata la tacca <b>${t%10}</b>. Coppia: <b>${t} N·m</b>.</p>`}}
+  const k=pick(Object.keys(TORQ)),c=R(0,1),tq=TORQ[k][c],cl=c?'10.9':'8.8';let set=50;
+  if(l==1)return{q:`Dovete serrare una vite <b>${k}</b> di classe <b>${cl}</b>. Che coppia va impostata?`,html:()=>torqTbl()+`<div class="labin"><label>Coppia (N·m)<input type="text" id="la0" inputmode="numeric" autocomplete="off"></label></div>`,hint:'Riga della misura della vite, colonna della classe.',
+    check(){const x=numF($('#la0').value);if(isNaN(x))return{empty:'Scrivete la coppia in N·m.'};if(Math.round(x)==tq)return{ok:1};if(Math.round(x)==TORQ[k][1-c])return{msg:`Avete preso la colonna della classe ${c?'8.8':'10.9'}: la vite è ${cl}.`};return{msg:`Cercate la riga ${k} nella tabella.`}},sol:()=>`<p>Tabella, riga <b>${k}</b>, colonna <b>${cl}</b>: <b>${tq} N·m</b>.</p>`};
+  const view=()=>`<div class="labw">${wrSvg(set)}</div><p class="labread" aria-live="polite">Impostata: ${set} N·m</p>`;
+  return{q:`Dovete serrare una vite <b>${k}</b> di classe <b>${cl}</b>. Trovate la coppia nella tabella e <b>impostatela sulla chiave</b> con i pulsanti.`,html:()=>torqTbl()+`<div id="labwr">${view()}</div><div class="wrset">${[-10,-1,1,10].map(d=>`<button type="button" data-lw="${d}">${d>0?'+':'−'}${Math.abs(d)}</button>`).join('')}</div>`,
+   on(e){const b=e.target.closest('[data-lw]');if(!b)return;set=Math.max(20,Math.min(300,set+ +b.dataset.lw));$('#labwr').innerHTML=view()},hint:'Prima la tabella, poi girate: +10/−10 per la scala del corpo, +1/−1 per l\'impugnatura.',
+   check(){if(set==tq)return{ok:1};if(set==TORQ[k][1-c])return{msg:`Questa è la coppia della classe ${c?'8.8':'10.9'}: la vite è ${cl}.`};return{msg:`La chiave è su ${set} N·m: controllate il valore in tabella per ${k} ${cl}.`}},
+   sol:()=>`<p>Tabella: ${k} classe ${cl} → <b>${tq} N·m</b>. Sulla chiave: corpo su ${Math.floor(tq/10)*10}, impugnatura su ${tq%10}.</p><div class="labw">${wrSvg(tq)}</div>`}}};
+
+const ORDER=['mic','cmp','res','tst','lat','wr'];
+/* ================= viste ================= */
+const box=()=>$('#ovc');
+function frame(inner,crumb){return`<div class="labtop"><div><div class="labcrumb">${crumb}</div></div><button class="btn alt" data-lab="${cur.mode=='menu'?'exit':'menu'}">${cur.mode=='menu'?'Chiudi':'← Tutti gli strumenti'}</button></div>${inner}`}
+function menu(){cur={mode:'menu'};box().innerHTML=frame(`<h2>Strumenti</h2><p>Scegliete lo strumento. Con <b>Imparo</b> seguite una breve lezione interattiva; con <b>Mi esercito</b> fate esercizi sempre nuovi, con verifica, correzione e spiegazione. Decidete voi cosa fare e quando.</p><div class="labgrid">${ORDER.map(id=>{const t=T[id];return`<article class="labcard"><header><svg viewBox="0 0 56 56" aria-hidden="true">${t.icon}</svg><div><small>${t.mat}</small><h3>${t.name}</h3></div></header><p>${t.desc}</p><div class="labst">${pr.seen[id]?'✓ Lezione vista':'Lezione da vedere'} · esercizi corretti: <b>${pr.ok[id]||0}</b></div><div class="acts"><button class="btn alt" data-lab="learn" data-id="${id}">Imparo</button><button class="btn" data-lab="ex" data-id="${id}">Mi esercito</button></div></article>`}).join('')}</div>`,'IPIA M. Niglio · Officina');}
+function learn(id,step=0){const t=T[id],s=t.learn[step];cur={mode:'learn',id,step,ls:{}};(s.ctl||[]).forEach(c=>cur.ls[c.k]=c.v);if(s.tester)cur.ls.sel=null;
+  if(step==t.learn.length-1){pr.seen[id]=1;saveL()}
+  const ctl=(s.ctl||[]).map(c=>c.sel?`<label>${c.l}<select data-lc="${c.k}">${c.sel.map(o=>`<option ${o==c.v?'selected':''}>${o}</option>`).join('')}</select></label>`:`<label>${c.l}<input type="range" data-lc="${c.k}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.v}"></label>`).join('');
+  box().innerHTML=frame(`<h2>${t.name}</h2><div class="labsteps" aria-hidden="true">${t.learn.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><h3 style="margin:0 0 8px">Passo ${step+1} di ${t.learn.length} · ${s.h}</h3><div>${s.p}</div>${ctl?`<div class="labctl">${ctl}</div>`:''}<div id="lw">${lw(s)}</div><div class="acts">${step?`<button class="btn alt" data-lab="prev">← Indietro</button>`:''}${step<t.learn.length-1?`<button class="btn" data-lab="next">Avanti →</button>`:`<button class="btn" data-lab="ex" data-id="${id}">Ora mi esercito</button>`}</div>`,`Strumenti · ${t.name} · Imparo`);
+  box().querySelector('h2').scrollIntoView({block:'nearest'})}
+function lw(s){const S=cur.ls;let h='';if(s.tester){const p=S.sel==null?null:TP[S.sel];h=`<div class="labw tall" id="labtst">${testerSvg(S.sel,null,p&&p[1]!='off'?'0.00':'')}</div><p class="labread" aria-live="polite">${p?(p[1]=='off'?'Tester spento.':`${FNAME[p[1]]}${p[1]!='cont'?` · portata ${p[0]}`:''}: ${p[1]=='Vdc'?'pile, batterie, alimentatori':p[1]=='Vac'?'prese, trasformatori':p[1]=='Ohm'?'resistori e avvolgimenti, a circuito spento':p[1]=='cont'?'suona se il collegamento non è interrotto':'corrente; il tester va in serie e il puntale rosso in mA o 10A'}.`):'Cliccate una posizione del selettore.'}</p>`;return h}
+  if(s.w)h+=`<div class="labw${s.w.toString().includes('dialSvg')?' tall':''}">${s.w(S)}</div>`;if(s.out)h+=`<p class="labread" aria-live="polite">${s.out(S)}</p>`;return h}
+function ex(id,lvl){const t=T[id];const lv=lvl??(cur&&cur.id==id&&cur.lvl!=null?cur.lvl:0),st=cur&&cur.id==id&&cur.mode=='ex'?cur.streak:0;cur={mode:'ex',id,lvl:lv,ex:t.gen(lv),tries:0,shown:false,streak:st};drawEx();}
+function drawEx(fb=''){const t=T[cur.id],e=cur.ex;box().innerHTML=frame(`<h2>${t.name}</h2><div class="lvls" role="group" aria-label="Livello">${LV.map((n,i)=>`<button type="button" data-lab="lvl" data-l="${i}" class="${i==cur.lvl?'on':''}" aria-pressed="${i==cur.lvl}">${n}</button>`).join('')}<span class="streak" style="align-self:center;margin-left:auto">Corretti di fila: ${cur.streak}</span></div><p class="labq">${e.q}</p><div id="labx">${e.html()}</div><div id="labfb">${fb}</div><div class="acts" id="labacts"></div>`,`Strumenti · ${t.name} · Mi esercito`);acts()}
+function acts(){const a=$('#labacts');if(!a)return;const end=cur.done||cur.shown;a.innerHTML=end?`<button class="btn" data-lab="new">Nuovo esercizio</button><button class="btn alt" data-lab="learn" data-id="${cur.id}">Rivedi la lezione</button>`:`<button class="btn" data-lab="verify">Verifica</button><button class="btn alt" data-lab="hint">Aiuto</button>${cur.tries?`<button class="btn alt" data-lab="show">Mostra la correzione</button>`:''}`}
+function fbox(cls,title,body){const f=$('#labfb');f.innerHTML=`<div class="labfb ${cls}" role="status"><h3>${title}</h3>${body}</div>`;f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function verify(){const r=cur.ex.check();if(r.empty){fbox('no','Manca qualcosa',`<p>${r.empty}</p>`);return}
+  if(r.ok){cur.done=true;cur.streak++;pr.ok[cur.id]=(pr.ok[cur.id]||0)+1;saveL();lock();fbox('ok','Giusto! ✓',`<p><b>Ecco il procedimento:</b></p>${cur.ex.sol()}`);acts();return}
+  cur.tries++;if(cur.tries>=2){showSol(`<p><b>Non è ancora giusto.</b> ${r.msg}</p>`);return}
+  fbox('no','Non è giusto',`<p>${r.msg}</p><p>Correggete e premete di nuovo «Verifica», oppure guardate la correzione.</p>`);acts()}
+function showSol(pre=''){cur.shown=true;cur.streak=0;lock();fbox('sol','Correzione e spiegazione',pre+cur.ex.sol()+`<p>Provate con un nuovo esercizio: i numeri cambiano ogni volta.</p>`);acts()}
+function lock(){$$('#labx input,#labx select').forEach(i=>i.disabled=true);const x=$('#labx');if(x)x.style.pointerEvents='none'}
+/* ================= apertura ed eventi ================= */
+let back=null;
+function open(onBack){back=onBack;$('#ov .card').classList.add('wide');$('#ov').hidden=false;menu();$('#ovc').scrollIntoView({block:'start'})}
+document.addEventListener('click',e=>{if(!cur||$('#ov').hidden||!box().contains(e.target))return;const b=e.target.closest('[data-lab]');
+  if(!b){if(cur.mode=='ex'&&!cur.done&&!cur.shown&&cur.ex.on)cur.ex.on(e);if(cur.mode=='learn'){const s=T[cur.id].learn[cur.step],g=e.target.closest('[data-lt]');if(s.tester&&g){cur.ls.sel=+g.dataset.lt;$('#lw').innerHTML=lw(s)}}return}
+  const a=b.dataset.lab;
+  if(a=='exit'){cur=null;$('#ov .card').classList.remove('wide');const f=back;back=null;f&&f();return}
+  if(a=='menu')return menu();
+  if(a=='learn')return learn(b.dataset.id);
+  if(a=='next')return learn(cur.id,cur.step+1);
+  if(a=='prev')return learn(cur.id,cur.step-1);
+  if(a=='ex')return ex(b.dataset.id,undefined);
+  if(a=='lvl'){cur.lvl=+b.dataset.l;cur.streak=0;return ex(cur.id,cur.lvl)}
+  if(a=='new')return ex(cur.id,cur.lvl);
+  if(a=='verify')return verify();
+  if(a=='show')return showSol();
+  if(a=='hint')return fbox('sol','Aiuto',`<p>${cur.ex.hint}</p>`)});
+document.addEventListener('keydown',e=>{if(!cur||(e.key!='Enter'&&e.key!=' '))return;const g=e.target.closest&&e.target.closest('[data-lt],[data-ls]');if(g){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}else if(e.key=='Enter'&&cur.mode=='ex'&&e.target.matches&&e.target.matches('#labx input')){e.preventDefault();verify()}});
+document.addEventListener('input',e=>{const c=e.target.closest&&e.target.closest('[data-lc]');if(!c||!cur||cur.mode!='learn')return;cur.ls[c.dataset.lc]=c.value;$('#lw').innerHTML=lw(T[cur.id].learn[cur.step])});
+document.addEventListener('change',e=>{if(!cur||cur.mode!='ex'||!e.target.matches('[data-lrb]'))return;const b=[0,1,2,3].map(i=>$('#lb'+i).value),r=$('#labres');if(r)r.innerHTML=resSvg(b)});
+return{open,T,get cur(){return cur}};
+})();
+
+document.getElementById('ver').textContent='Versione '+VER;
 const ok=d=>d&&d.t0&&LVR[d.sub]&&d.lvl>=LVR[d.sub][0]&&d.lvl<=LVR[d.sub][1]&&d.p&&BASE.every(b=>d.p[b.id]&&d.p[b.id].t);
 const boot=d=>{
   try{const p=d&&d.prog||JSON.parse(localStorage.getItem(KP));if(p)for(const k in LVR)if(p[k])prog[k]=Math.max(LVR[k][0],Math.min(LVR[k][1],+p[k]||0))}catch(e){}
