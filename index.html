@@ -1438,13 +1438,34 @@ const CFG=[null,
  {g:'ABCE',sp:1.7,rng:4.5,fov:.62,sus:.4,car:1,wet:1,closed:[[5,12]],time:120},
  {g:'ABCDE',sp:1.8,rng:5,fov:.65,sus:.35,car:1,wet:1,closed:[[5,12],[23,12]],time:150,coins:3,sus:.4}];
 const NOTE=[null,
- 'Un collaboratore scolastico controlla il corridoio in basso.',
- 'Ora i collaboratori sono due.',
- 'Tre collaboratori, un carrello delle pulizie nel corridoio e il pavimento bagnato, che vi rallenta.',
- 'Quattro collaboratori: quello in atrio si guarda intorno. La porta dei bagni è chiusa e la ricreazione dura solo 2 minuti.',
- 'Cinque collaboratori, due porte chiuse e due minuti e mezzo di tempo. Prima della macchinetta raccogliete 3 monete sparse per la scuola.'];
+ '<b>De Rosa</b> controlla il corridoio in basso: è velocissimo, ma vede solo da vicino.',
+ 'Arriva anche <b>Diana</b>: è lenta, ma vede lontanissimo.',
+ 'Con loro c\'è <b>Lupoli</b>, una via di mezzo tra i due. In più un carrello delle pulizie nel corridoio e il pavimento bagnato, che vi rallenta.',
+ 'In atrio c\'è anche <b>Agostino</b>, che si guarda intorno. La porta dei bagni è chiusa e la ricreazione dura solo 2 minuti.',
+ 'Arriva anche <b>Maddalena</b>: cinque sorveglianti, due porte chiuse e due minuti e mezzo di tempo. Prima della macchinetta raccogliete 3 monete sparse per la scuola.'];
 const COINROOMS=['Palestra','Bagni','Segreteria','Presidenza','Sala docenti','Laboratorio'];
-const K=(x,y)=>x+','+y,PSP=3.4,PR=.3,GNAMES=['De Rosa','Diana'];
+const K=(x,y)=>x+','+y,PSP=3.4,PR=.3;
+/* sorveglianti: uno per percorso, mai duplicati; poteri diversi */
+const RNAME={A:'De Rosa',B:'Diana',C:'Lupoli',E:'Agostino',D:'Maddalena',F:'Biagio'};
+const GP={'De Rosa':{sp:1.45,rng:.6,fov:1.05,col:'#141719',d:'velocissimo, vede solo da vicino'},
+ 'Diana':{sp:.62,rng:1.45,fov:.9,col:'#141719',d:'lenta, vede lontanissimo'},
+ 'Lupoli':{sp:1,rng:1,fov:1,col:'#141719',d:'una via di mezzo'},
+ 'Agostino':{sp:1,rng:1,fov:1,col:'#1f6e52',d:'poteri medi'},
+ 'Maddalena':{sp:1,rng:1,fov:1,col:'#86308a',d:'poteri medi'},
+ 'Biagio':{sp:1,rng:1,fov:1,col:'#9a5a14',d:'poteri medi'}};
+const CURSES=['Mannaggia!','Ma tu guarda!','Ancora tu?! In classe!','Ma dove vai?!','Fila in classe!','Uffa, sempre voi!','Che pazienza!','Accidenti a voi!'];
+const CAPS=['#e8471c','#1aa1d6','#2fae4f'],SHIRT=['#c0392b','#2e86c1','#27ae60','#8e44ad','#e67e22','#16a085','#7f8c8d','#d35400'],HAIR=['#3b2a1e','#1c1c1c','#7a4a22','#c9a25a','#5a3a22'];
+const CLASSES=['Aula 1ª','Aula 2ª','Aula 3ª','Laboratorio'];
+const R2=(a,b)=>a+Math.random()*(b-a);
+/* percorso più breve tra due punti, sulle caselle libere */
+function path(ax,ay,bx,by){const si=Math.floor(ax),sj=Math.floor(ay),ti=Math.floor(bx),tj=Math.floor(by),prev=new Map([[K(si,sj),null]]),q=[[si,sj]];
+  while(q.length){const[i,j]=q.shift();if(i==ti&&j==tj){const out=[[bx,by]];let k=prev.get(K(i,j));while(k&&k!=K(si,sj)){const[x,y]=k.split(',').map(Number);out.unshift([x+.5,y+.5]);k=prev.get(k)}return out}
+    for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]]){const ni=i+di,nj=j+dj,nk=K(ni,nj);if(prev.has(nk)||solid(ni+.5,nj+.5))continue;prev.set(nk,K(i,j));q.push([ni,nj])}}
+  return[[bx,by]]}
+function walk(o,sp,dt){let m=sp*dt;while(o.path&&o.path.length&&m>0){const q=o.path[0],ex=q[0]-o.x,ey=q[1]-o.y,d=Math.hypot(ex,ey);
+    if(d>.001)o.a+=angd(Math.atan2(ey,ex),o.a)*Math.min(1,dt*10);
+    if(d<=m){o.x=q[0];o.y=q[1];o.path.shift();m-=d}else{o.x+=ex/d*m;o.y+=ey/d*m;m=0}}
+  return!o.path||!o.path.length}
 let G=null,keys={},raf=0;
 const solid=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);if(i<0||j<0||i>=W||j>=H)return true;return T[j][i]==1||G.obs.has(K(i,j))||G.closed.has(K(i,j))};
 const hit=(x,y,r)=>solid(x-r,y-r)||solid(x+r,y-r)||solid(x-r,y+r)||solid(x+r,y+r);
@@ -1459,12 +1480,22 @@ function mkGuard(id,start){const r=ROUTES[id],p=r.p;
       if(g.ping&&Math.random()<.5){g.i=s;g.dir=-1}const q=p[g.i];g.a=Math.atan2(q[1]-g.y,q[0]-g.x)}
     if(Math.hypot(g.x-start[0],g.y-start[1])>8||n==29)return g}}
 function reset(){const c=G.cfg,s=G.start=pick(STARTS);
-  G.p={x:s[0],y:s[1]};G.gs=[...c.g].map((id,i)=>Object.assign(mkGuard(id,s),{nm:GNAMES[i%GNAMES.length]}));G.t=0;G.got=0;G.coins.forEach(m=>m.t=0);keys={}}
+  G.p={x:s[0],y:s[1]};
+  G.gs=[...c.g].map(id=>{const nm=RNAME[id],w=GP[nm];return Object.assign(mkGuard(id,s),{id,nm,col:w.col,sp:c.sp*w.sp,rng:c.rng*w.rng,fov:c.fov*w.fov,mode:null,path:null,kid:null,say:null})});
+  G.kids.forEach((k,i)=>{k.x=k.seat[0];k.y=k.seat[1];k.a=-Math.PI/2;k.state='seat';k.t=R2(3,7)+i*3;k.by=null;k.path=null});
+  G.t=0;G.got=0;G.coins.forEach(m=>m.t=0);keys={}}
+function mkClasses(nk){const cls=ROOMS.filter(r=>CLASSES.includes(r.n)).map((r,ci)=>{const cols=r.w>6?[1.2,2.7,4.2,5.7]:[1.2,3,4.8],desks=[];
+    [2.05,3.15].forEach(dy=>cols.forEach(dx=>desks.push({x:r.x+dx,y:r.y+dy,shirt:pick(SHIRT),hair:pick(HAIR),kid:null})));
+    return{r,desks,ph:ci*1.7,tshirt:pick(['#5d6d7e','#6e2c00','#1b4f72','#4a235a'])}});
+  const kids=shuf(cls.slice()).slice(0,nk).map((cl,i)=>{const d=pick(cl.desks);const k={cap:CAPS[i],shirt:d.shirt,hair:d.hair,seat:[d.x,d.y+.36],desk:d};d.kid=k;return k});
+  return{cls,kids}}
 function build(stage){const c=CFG[stage],obs=new Map([[K(8,14),'arm'],[K(21,14),'arm'],[K(16,18),'pia'],[K(24,18),'pia'],[K(...MAC),'mac']]);
   if(c.car)obs.set(K(9,6),'car');
   const wet=new Set();if(c.wet)for(let x=15;x<=19;x++)for(let y=13;y<=14;y++)wet.add(K(x,y));
   const closed=new Set((c.closed||[]).map(d=>K(...d)));
   G={stage,cfg:c,obs,wet,closed,coins:[],mode:'ready',tries:0,last:0,flash:0};
+  Object.assign(G,mkClasses(stage<3?2:3));
+  G.hall=[];ROOMS.forEach(r=>{if(r.c==CO||r.n=='Atrio')for(let j=r.y;j<r.y+r.h;j++)for(let i=r.x;i<r.x+r.w;i++)if(!solid(i+.5,j+.5))G.hall.push([i+.5,j+.5])});
   if(c.coins){const rs=shuf(ROOMS.filter(r=>COINROOMS.includes(r.n))).slice(0,c.coins);G.coins=rs.map(r=>{let x,y;do{x=r.x+Math.floor(Math.random()*r.w);y=r.y+Math.floor(Math.random()*r.h)}while(solid(x+.5,y+.5));return{x:x+.5,y:y+.5,t:0}})}
   reset()}
 
@@ -1474,14 +1505,30 @@ function update(dt){const c=G.cfg,p=G.p;G.t+=dt;if(G.flash>0)G.flash-=dt;
   const sp=PSP*(G.wet.has(K(Math.floor(p.x),Math.floor(p.y)))?.5:1)*dt;
   if(dx&&!hit(p.x+dx*sp,p.y,PR))p.x+=dx*sp;if(dy&&!hit(p.x,p.y+dy*sp,PR))p.y+=dy*sp;
   G.coins.forEach(m=>{if(!m.t&&Math.hypot(m.x-p.x,m.y-p.y)<.65){m.t=1;G.got++}});
+  /* alunni che girano */
+  for(const k of G.kids){
+    if(k.state=='seat'){k.t-=dt;if(k.t<=0){const h=pick(G.hall);k.path=path(k.x,k.y,h[0],h[1]);k.state='walk'}}
+    else if(k.state=='walk'){if(walk(k,1.25,dt)){k.state='pause';k.t=R2(.8,2.2)}}
+    else if(k.state=='pause'){k.t-=dt;k.a+=Math.sin(G.t*3)*dt;if(k.t<=0){const h=pick(G.hall);k.path=path(k.x,k.y,h[0],h[1]);k.state='walk'}}}
+  const sees=(g,x,y,r)=>{const vx=x-g.x,vy=y-g.y,d=Math.hypot(vx,vy);return d<r&&Math.abs(angd(Math.atan2(vy,vx),g.a))<g.fov&&los(g.x,g.y,x,y)};
   for(const g of G.gs){
-    if(g.sweep)g.a+=dt*.9;
+    if(g.say){g.say.t-=dt;if(g.say.t<=0)g.say=null}
+    if(g.mode=='grab'){const k=g.kid;if(Math.hypot(k.x-g.x,k.y-g.y)<.75){g.mode='escort';k.state='led';g.path=path(g.x,g.y,k.seat[0],k.seat[1])}
+      else if(walk(g,g.sp*1.15+.4,dt))g.path=[[k.x,k.y]]}
+    else if(g.mode=='escort'){const done=walk(g,g.sp*.9+.3,dt),k=g.kid,tx=g.x-Math.cos(g.a)*.62,ty=g.y-Math.sin(g.a)*.62;
+      k.x+=(tx-k.x)*Math.min(1,dt*7);k.y+=(ty-k.y)*Math.min(1,dt*7);k.a=g.a;
+      if(done){k.x=k.seat[0];k.y=k.seat[1];k.a=-Math.PI/2;k.state='seat';k.t=R2(9,16);k.by=null;g.kid=null;
+        let bi=0,bd=1e9;g.p.forEach((v,i)=>{const d=Math.hypot(v[0]-g.x,v[1]-g.y);if(d<bd){bd=d;bi=i}});g.bi=bi;g.mode='back';g.path=path(g.x,g.y,g.p[bi][0],g.p[bi][1])}}
+    else if(g.mode=='back'){if(walk(g,g.sp,dt)){g.mode=null;g.path=null;if(!g.sweep){g.i=g.bi}g.wait=.5;g.base=g.a}}
+    else if(g.sweep)g.a+=dt*.9;
     else if(g.wait>0){g.wait-=dt;g.a=g.base+Math.sin((.7-g.wait)*5)*.9}
-    else{const q=g.p[g.i],ex=q[0]-g.x,ey=q[1]-g.y,d=Math.hypot(ex,ey),st_=c.sp*dt;
+    else{const q=g.p[g.i],ex=q[0]-g.x,ey=q[1]-g.y,d=Math.hypot(ex,ey),st_=g.sp*dt;
       if(d<=st_){g.x=q[0];g.y=q[1];if(g.ping){if(g.i+g.dir<0||g.i+g.dir>=g.p.length)g.dir=-g.dir;g.i+=g.dir}else g.i=(g.i+1)%g.p.length;g.wait=.7;g.base=g.a}
       else{g.x+=ex/d*st_;g.y+=ey/d*st_;g.a+=angd(Math.atan2(ey,ex),g.a)*Math.min(1,dt*8)}}
-    const vx=p.x-g.x,vy=p.y-g.y,d=Math.hypot(vx,vy);
-    const seen=G.t>1.2&&(d<.9||(d<c.rng&&Math.abs(angd(Math.atan2(vy,vx),g.a))<c.fov&&los(g.x,g.y,p.x,p.y)));
+    /* un sorvegliante libero che vede un alunno in giro lo riaccompagna in classe */
+    if(!g.mode)for(const k of G.kids){if((k.state=='walk'||k.state=='pause')&&!k.by&&sees(g,k.x,k.y,g.rng)){k.by=g;k.state='caught';k.path=null;g.kid=k;g.mode='grab';g.path=path(g.x,g.y,k.x,k.y);g.say={t:2.8,txt:pick(CURSES)};break}}
+    const d=Math.hypot(p.x-g.x,p.y-g.y);
+    const seen=G.t>1.2&&(d<.9||(!g.mode&&sees(g,p.x,p.y,g.rng)));
     g.sus=seen?g.sus+dt:Math.max(0,g.sus-dt*.6);
     if(g.sus>=c.sus)return fail(`${g.nm||'Il collaboratore'} vi ha visto! Tutti in classe.`)}
   if(c.time&&G.t>=c.time)return fail('La ricreazione è finita! Tutti in classe.');
@@ -1495,6 +1542,13 @@ function go(){if(G.mode!='ready')reset();G.mode='run';$('#arcmsg').hidden=true}
 function size(){const cv=G.cv,wr=cv.parentNode,ww=wr.clientWidth,dpr=devicePixelRatio||1,full=ww>=W*17;
   G.ts=full?ww/W:24;G.vw=full?W:ww/G.ts;G.vh=full?H:Math.min(H,Math.max(10,Math.floor(innerHeight*.5/G.ts)));
   cv.width=Math.round(ww*dpr);cv.height=Math.round(G.vh*G.ts*dpr);cv.style.height=G.vh*G.ts+'px';G.dpr=dpr}
+/* persona vista dall'alto: spalle, testa e, se c'è, coppola con la visiera verso dove guarda */
+function person(x,y,a,shirt,hair,cap,r){const c=G.ctx,s=G.ts;c.save();c.translate(x*s,y*s);c.rotate(a);
+  c.fillStyle=shirt;c.beginPath();c.ellipse(-r*.1*s,0,r*.62*s,r*1.25*s,0,0,7);c.fill();
+  c.fillStyle=hair;c.beginPath();c.arc(0,0,r*.66*s,0,7);c.fill();
+  if(cap){c.fillStyle=cap;c.beginPath();c.ellipse(r*.62*s,0,r*.4*s,r*.58*s,0,-Math.PI/2,Math.PI/2);c.fill();c.beginPath();c.arc(0,0,r*.7*s,0,7);c.fill();c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=Math.max(1,s*.04);c.stroke();
+    c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.arc(-r*.05*s,0,r*.13*s,0,7);c.fill()}
+  c.restore()}
 function draw(){const c=G.ctx,s=G.ts,p=G.p,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
   const cx=G.vw>=W?0:cl(p.x-G.vw/2,0,W-G.vw),cy=G.vh>=H?0:cl(p.y-G.vh/2,0,H-G.vh);
   c.setTransform(G.dpr,0,0,G.dpr,0,0);c.fillStyle=WALL;c.fillRect(0,0,G.vw*s,G.vh*s);c.translate(-cx*s,-cy*s);
@@ -1503,7 +1557,17 @@ function draw(){const c=G.ctx,s=G.ts,p=G.p,cl=(v,a,b)=>Math.max(a,Math.min(b,v))
   DOORS.forEach(([x,y])=>{if(G.closed.has(K(x,y))){R_(x,y,1,1,'#6b4a2b');R_(x+.1,y+.42,.8,.16,'#d7261e')}else R_(x,y,1,1,CO)});
   G.wet.forEach(k=>{const[x,y]=k.split(',').map(Number);R_(x,y,1,1,'rgba(70,150,215,.38)')});
   c.textAlign='center';c.textBaseline='middle';c.font=`700 ${Math.max(9,s*.44)}px Saira,system-ui,sans-serif`;c.fillStyle='rgba(20,23,25,.5)';
-  ROOMS.forEach(r=>{if(r.n)c.fillText(r.n,(r.x+r.w/2)*s,(r.y+(r.n=='Atrio'?.7:r.h/2))*s)});
+  ROOMS.forEach(r=>{if(!r.n)return;if(CLASSES.includes(r.n)){c.textAlign='left';c.fillText(r.n,(r.x+.15)*s,(r.y+1.2)*s);c.textAlign='center'}else c.fillText(r.n,(r.x+(r.n=='Atrio'?2.4:r.w/2))*s,(r.y+(r.n=='Atrio'?.7:r.h/2))*s)});
+  /* aule: lavagna, cattedra, docente, banchi con gli alunni */
+  const now=performance.now()/1000;
+  G.cls.forEach(cl=>{const r=cl.r;R_(r.x+1.4,r.y+.08,r.w-2.8,.2,'#2d4a3a');c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=Math.max(1,s*.04);c.beginPath();for(let i=0;i<3;i++){const x0=r.x+1.7+i*(r.w-3.4)/3;c.moveTo(x0*s,(r.y+.18)*s);c.lineTo((x0+.5)*s,(r.y+.15)*s)}c.stroke();
+    R_(r.x+r.w/2-.7,r.y+1.05,1.4,.4,'#8a5a2b');
+    const tx=r.x+r.w/2+Math.sin(now*.6+cl.ph)*(r.w/2-1.6);person(tx,r.y+.62,Math.PI/2,cl.tshirt,'#9aa0a6',null,.34);
+    cl.desks.forEach(d=>{R_(d.x-.45,d.y-.12,.9,.26,'#b98a4e');if(!d.kid||d.kid.state=='seat')person(d.x,d.y+.36,-Math.PI/2,d.kid?d.kid.shirt:d.shirt,d.kid?d.kid.hair:d.hair,d.kid?d.kid.cap:null,.3)})});
+  /* insegna lampeggiante «Merendine» vicino alla macchinetta */
+  {const on=Math.floor(now*2.5)%2==0,x0=18.8,y0=17.12,w=3.4,h=.6;R_(x0,y0,w,h,'#141719');c.strokeStyle=on?'#f5c400':'#d7261e';c.lineWidth=Math.max(1.5,s*.08);c.strokeRect(x0*s,y0*s,w*s,h*s);
+    c.save();c.font=`800 ${Math.max(10,s*.46)}px Saira,system-ui,sans-serif`;c.fillStyle=on?'#ffe14d':'#ff5a4e';c.shadowColor=c.fillStyle;c.shadowBlur=on?s*.6:s*.2;c.fillText('MERENDINE',(x0+w/2)*s,(y0+h/2+.02)*s);c.restore();
+    [x0-.32,x0+w+.32].forEach((lx,i)=>{const lit=(Math.floor(now*4)+i)%2==0;c.fillStyle=lit?'rgba(255,170,0,.45)':'rgba(255,170,0,.08)';c.beginPath();c.arc(lx*s,(y0+h/2)*s,.45*s,0,7);c.fill();c.fillStyle=lit?'#ffb300':'#6b4a00';c.beginPath();c.arc(lx*s,(y0+h/2)*s,.2*s,0,7);c.fill()})}
   if(G.wet.size){c.fillStyle='#1c5c8c';c.fillText('pavimento bagnato',17.5*s,14.5*s)}
   G.obs.forEach((t,k)=>{const[x,y]=k.split(',').map(Number);
     if(t=='arm'){R_(x+.05,y+.05,.9,.9,'#7d878b');R_(x+.48,y+.1,.04,.8,'#4d5558')}
@@ -1511,11 +1575,23 @@ function draw(){const c=G.ctx,s=G.ts,p=G.p,cl=(v,a,b)=>Math.max(a,Math.min(b,v))
     else if(t=='car'){R_(x+.1,y+.2,.8,.55,'#f5c400');R_(x+.1,y+.75,.8,.08,'#141719');c.fillStyle='#141719';[.25,.75].forEach(o=>{c.beginPath();c.arc((x+o)*s,(y+.88)*s,.09*s,0,7);c.fill()})}
     else if(t=='mac'){c.fillStyle='rgba(245,196,0,'+(.35+.25*Math.sin(performance.now()/250))+')';c.beginPath();c.arc((x+.5)*s,(y+.5)*s,.95*s,0,7);c.fill();R_(x+.08,y+.02,.84,.94,'#d7261e');R_(x+.18,y+.12,.42,.6,'#ffe9a8');R_(x+.66,y+.14,.16,.5,'#141719')}});
   G.coins.forEach(m=>{if(m.t)return;c.fillStyle='#f5c400';c.strokeStyle='#8a6d00';c.lineWidth=Math.max(1,s*.06);c.beginPath();c.arc(m.x*s,m.y*s,.25*s,0,7);c.fill();c.stroke()});
-  G.gs.forEach(g=>{const al=g.sus>0?'rgba(215,38,30,.38)':'rgba(255,214,0,.28)';c.fillStyle=al;c.beginPath();c.moveTo(g.x*s,g.y*s);
-    for(let i=0;i<=24;i++){const a=g.a-G.cfg.fov+2*G.cfg.fov*i/24,d=ray(g.x,g.y,a,G.cfg.rng);c.lineTo((g.x+Math.cos(a)*d)*s,(g.y+Math.sin(a)*d)*s)}c.closePath();c.fill()});
-  G.gs.forEach(g=>{c.fillStyle='#2f5d8a';c.strokeStyle='#fff';c.lineWidth=Math.max(1,s*.08);c.beginPath();c.arc(g.x*s,g.y*s,.36*s,0,7);c.fill();c.stroke();
-    c.fillStyle='#fff';c.beginPath();c.arc((g.x+Math.cos(g.a)*.2)*s,(g.y+Math.sin(g.a)*.2)*s,.1*s,0,7);c.fill()});
-  c.save();c.textAlign='center';c.textBaseline='bottom';c.font=`700 ${Math.max(11,Math.round(s*.5))}px Saira,system-ui,sans-serif`;c.lineJoin='round';c.lineWidth=Math.max(3,s*.16);G.gs.forEach(g=>{if(!g.nm)return;const y=(g.y-.48)*s;c.strokeStyle='#141719';c.strokeText(g.nm,g.x*s,y);c.fillStyle='#fff';c.fillText(g.nm,g.x*s,y)});c.restore();
+  G.gs.forEach(g=>{if(g.mode)return;const al=g.sus>0?'rgba(215,38,30,.38)':'rgba(255,214,0,.28)';c.fillStyle=al;c.beginPath();c.moveTo(g.x*s,g.y*s);
+    for(let i=0;i<=24;i++){const a=g.a-g.fov+2*g.fov*i/24,d=ray(g.x,g.y,a,g.rng);c.lineTo((g.x+Math.cos(a)*d)*s,(g.y+Math.sin(a)*d)*s)}c.closePath();c.fill()});
+  /* alunni fuori dal banco, con la coppola colorata */
+  G.kids.forEach(k=>{if(k.state!='seat')person(k.x,k.y,k.a,k.shirt,k.hair,k.cap,.3)});
+  /* sorveglianti: divisa scura e cappello da poliziotto */
+  G.gs.forEach(g=>{const ca=Math.cos(g.a),sa=Math.sin(g.a);c.fillStyle=g.col;c.strokeStyle='#fff';c.lineWidth=Math.max(1,s*.07);c.beginPath();c.arc(g.x*s,g.y*s,.38*s,0,7);c.fill();c.stroke();
+    const hx=g.x+ca*.04,hy=g.y+sa*.04;c.fillStyle='#24375e';c.beginPath();c.arc(hx*s,hy*s,.26*s,0,7);c.fill();
+    c.lineWidth=Math.max(1,s*.05);c.strokeStyle='#e8e8e8';c.stroke();
+    c.fillStyle='#050608';c.beginPath();c.arc(hx*s,hy*s,.33*s,g.a-.9,g.a+.9);c.arc(hx*s,hy*s,.2*s,g.a+.9,g.a-.9,true);c.closePath();c.fill();
+    c.fillStyle='#f5c400';c.beginPath();c.arc((hx+ca*.14)*s,(hy+sa*.14)*s,.07*s,0,7);c.fill()});
+  c.save();c.textAlign='center';c.textBaseline='bottom';c.font=`700 ${Math.max(11,Math.round(s*.5))}px Saira,system-ui,sans-serif`;c.lineJoin='round';c.lineWidth=Math.max(3,s*.16);G.gs.forEach(g=>{if(!g.nm)return;const y=(g.y-.5)*s;c.strokeStyle='#141719';c.strokeText(g.nm,g.x*s,y);c.fillStyle='#fff';c.fillText(g.nm,g.x*s,y)});
+  /* nuvoletta con le imprecazioni */
+  G.gs.forEach(g=>{if(!g.say)return;c.font=`800 ${Math.max(11,Math.round(s*.48))}px Saira,system-ui,sans-serif`;const tw=c.measureText(g.say.txt).width,pw=tw+s*.6,ph=s*.85,bx=Math.min(Math.max(g.x*s-pw/2,cx*s+2),(cx+G.vw)*s-pw-2),by=Math.max((g.y-1.15)*s-ph,cy*s+2);
+    c.fillStyle='#fff';c.strokeStyle='#141719';c.lineWidth=Math.max(1.5,s*.07);c.beginPath();if(c.roundRect)c.roundRect(bx,by,pw,ph,ph/2);else c.rect(bx,by,pw,ph);c.fill();c.stroke();
+    c.beginPath();c.moveTo(g.x*s-s*.15,by+ph-1);c.lineTo(g.x*s,(g.y-.95)*s);c.lineTo(g.x*s+s*.15,by+ph-1);c.closePath();c.fill();c.stroke();c.fillStyle='#fff';c.fillRect(g.x*s-s*.14,by+ph-s*.08,s*.28,s*.08);
+    c.fillStyle='#d7261e';c.textBaseline='middle';c.fillText(g.say.txt,bx+pw/2,by+ph/2+1)});
+  c.restore();
   c.fillStyle='#f5c400';c.strokeStyle='#141719';c.lineWidth=Math.max(1.5,s*.1);c.beginPath();c.arc(p.x*s,p.y*s,PR*s,0,7);c.fill();c.stroke();
   if(G.flash>0){c.setTransform(G.dpr,0,0,G.dpr,0,0);c.fillStyle='rgba(20,23,25,.8)';c.fillRect(0,0,G.vw*s,34);c.fillStyle='#fff';c.font=`700 15px Saira,system-ui,sans-serif`;c.fillText(`Vi servono ancora ${G.coins.length-G.got} monete!`,G.vw*s/2,17)}}
 function hud(){const h=$('#arch');if(!h)return;const c=G.cfg,parts=[`Prova ${G.stage} di 5`,`Tentativi falliti: ${G.tries}`];
@@ -1527,11 +1603,11 @@ function stop(){cancelAnimationFrame(raf);raf=0;keys={}}
 /* ---------- apertura e comandi ---------- */
 function open(stage,onWin,onExit){stop();stage=Math.max(1,Math.min(5,stage));build(stage);G.onWin=onWin;G.onExit=onExit;
   $('#ov .card').classList.add('wide');
-  $('#ovc').innerHTML=`<h2>Fuga alla macchinetta · prova ${stage}</h2><p>Siete in classe e avete fame. Arrivate alla <b>macchinetta delle merende</b> nell'atrio senza entrare nel cono di vista dei <b>collaboratori scolastici</b>: se vi vedono, tornate in classe. ${NOTE[stage]}</p>
+  $('#ovc').innerHTML=`<h2>Fuga alla macchinetta · prova ${stage}</h2><p>Siete in classe e avete fame. Arrivate alla <b>macchinetta delle merende</b> nell'atrio senza entrare nel cono di vista dei <b>collaboratori scolastici</b>: se vi vedono, tornate in classe. ${NOTE[stage]} Nei corridoi girano anche alcuni alunni con la coppola: quando un collaboratore li vede, li riaccompagna in classe e intanto non guarda in giro. Approfittatene!</p>
   <div class="arch" id="arch" aria-live="off"></div>
-  <div class="arcw"><canvas id="arcv" role="img" aria-label="Mappa dell'istituto: il cerchio giallo siete voi, i cerchi blu sono i collaboratori con il loro cono di vista, la macchinetta rossa è nell'atrio in basso."></canvas><div class="arcmsg" id="arcmsg"></div></div>
+  <div class="arcw"><canvas id="arcv" role="img" aria-label="Mappa dell'istituto: il cerchio giallo siete voi, i cerchi scuri con il cappello sono i collaboratori con il loro cono di vista, le figure con la coppola colorata sono gli alunni in giro, la macchinetta rossa è nell'atrio in basso."></canvas><div class="arcmsg" id="arcmsg"></div></div>
   <div class="pad" aria-label="Comandi di movimento"><button data-k="u" aria-label="Su">↑</button><button data-k="l" aria-label="Sinistra">←</button><button data-k="d" aria-label="Giù">↓</button><button data-k="r" aria-label="Destra">→</button></div>
-  <p class="arcleg"><span><i style="background:#f5c400"></i>Voi</span><span><i style="background:#2f5d8a"></i>Collaboratori De Rosa e Diana</span><span><i style="background:#d7261e"></i>Macchinetta</span>${G.coins.length?'<span><i style="background:#f5c400;border-radius:50%"></i>Moneta</span>':''}${G.wet.size?'<span><i style="background:#79b4de"></i>Pavimento bagnato</span>':''}</p>
+  <p class="arcleg"><span><i style="background:#f5c400"></i>Voi</span>${G.gs.map(g=>`<span><i style="background:${g.col};border:2px solid #24375e"></i>${g.nm}: ${GP[g.nm].d}</span>`).join('')}<span><i style="background:${CAPS[0]};border-radius:50%"></i>Alunni in giro</span><span><i style="background:#141719;border:2px solid #f5c400"></i>Merendine</span><span><i style="background:#d7261e"></i>Macchinetta</span>${G.coins.length?'<span><i style="background:#f5c400;border-radius:50%"></i>Moneta</span>':''}${G.wet.size?'<span><i style="background:#79b4de"></i>Pavimento bagnato</span>':''}</p>
   <p style="font-size:14px;color:var(--mut)">Movimento: frecce o W A S D. Su telefono e tablet: i tasti sotto la mappa.</p>
   <div class="acts"><button class="btn alt" id="arcx">Torna indietro</button></div>`;
   $('#ov').hidden=false;G.cv=$('#arcv');G.ctx=G.cv.getContext('2d');size();
@@ -1550,7 +1626,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(b.id=='arcgo')go();
   else if(b.id=='arcx'){stop();const f=G.onExit;G=null;f&&f()}
   else if(b.id=='arcok'){stop();const f=G.onWin;G=null;f&&f()}});
-return{open,stop,get G(){return G}};
+return{open,stop,step:dt=>update(dt),get G(){return G}};
 })();
 
 /* ---------- strumenti per il PC: foglio e calcolatrice ---------- */
