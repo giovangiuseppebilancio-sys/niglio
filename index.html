@@ -251,7 +251,10 @@ footer summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;d
 .pad button{height:56px;border-radius:10px;border:0;background:var(--ink);color:var(--panel);font-size:24px;-webkit-touch-callout:none;cursor:pointer}
 .pad button:active{transform:scale(.96)}
 .pad [data-k=u]{grid-area:u}.pad [data-k=l]{grid-area:l}.pad [data-k=d]{grid-area:d}.pad [data-k=r]{grid-area:r}
-@media(hover:hover) and (pointer:fine){.pad{display:none}}
+@media(hover:hover) and (pointer:fine){.pad,.joy{display:none}}
+.joy{position:relative;width:150px;height:150px;margin:14px auto 4px;border-radius:50%;background:radial-gradient(circle,#3b4246 0 38%,#2b3234 39% 100%);border:4px solid #141719;box-shadow:inset 0 0 0 3px rgba(245,196,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.joy::before{content:"";position:absolute;inset:10px;border-radius:50%;border:2px dashed rgba(255,255,255,.18)}
+.joyk{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe066,#f5c400 55%,#c99a00);border:3px solid #141719;box-shadow:0 4px 10px rgba(0,0,0,.45);pointer-events:none}
 .arcleg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:10px 0 0}
 .arcleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 </style>
@@ -447,7 +450,7 @@ footer summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;d
 
 <script>
 {
-const VER='1.15 · 17 dicembre 2026';
+const VER='1.16 · 18 dicembre 2026';
 /* ================= utilità ================= */
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
@@ -1530,7 +1533,7 @@ function walk(o,sp,dt){let m=sp*dt;while(o.path&&o.path.length&&m>0){const q=o.p
     if(d>.001)o.a+=angd(Math.atan2(ey,ex),o.a)*Math.min(1,dt*10);
     if(d<=m){o.x=q[0];o.y=q[1];o.path.shift();m-=d}else{o.x+=ex/d*m;o.y+=ey/d*m;m=0}}
   return!o.path||!o.path.length}
-let G=null,keys={},raf=0;
+let G=null,keys={},raf=0,joy={on:false,x:0,y:0,id:null};
 const solid=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);if(i<0||j<0||i>=W||j>=H)return true;return T[j][i]==1||G.obs.has(K(i,j))||G.closed.has(K(i,j))};
 const hit=(x,y,r)=>solid(x-r,y-r)||solid(x+r,y-r)||solid(x-r,y+r)||solid(x+r,y+r);
 const los=(ax,ay,bx,by)=>{const n=Math.ceil(Math.hypot(bx-ax,by-ay)/.12);for(let s=1;s<n;s++){const t=s/n;if(solid(ax+(bx-ax)*t,ay+(by-ay)*t))return false}return true};
@@ -1566,6 +1569,7 @@ function build(stage){const c=CFG[stage],obs=new Map([[K(8,14),'arm'],[K(21,14),
 /* ---------- logica ---------- */
 function update(dt){const c=G.cfg,p=G.p;G.t+=dt;if(G.flash>0)G.flash-=dt;
   let dx=(keys.r?1:0)-(keys.l?1:0),dy=(keys.d?1:0)-(keys.u?1:0);if(dx&&dy){dx*=.7071;dy*=.7071}
+  if(joy.on&&(joy.x||joy.y)){dx=joy.x;dy=joy.y}
   const sp=PSP*(G.wet.has(K(Math.floor(p.x),Math.floor(p.y)))?.5:1)*dt;
   if(dx&&!hit(p.x+dx*sp,p.y,PR))p.x+=dx*sp;if(dy&&!hit(p.x,p.y+dy*sp,PR))p.y+=dy*sp;
   G.coins.forEach(m=>{if(!m.t&&Math.hypot(m.x-p.x,m.y-p.y)<.65){m.t=1;G.got++}});
@@ -1596,9 +1600,9 @@ function update(dt){const c=G.cfg,p=G.p;G.t+=dt;if(G.flash>0)G.flash-=dt;
     g.sus=seen?g.sus+dt:Math.max(0,g.sus-dt*.6);
     if(g.sus>=c.sus)return fail(`${g.nm||'Il collaboratore'} vi ha visto! Tutti in classe.`)}
   if(c.time&&G.t>=c.time)return fail('La ricreazione è finita! Tutti in classe.');
-  if(Math.hypot(p.x-MC[0],p.y-MC[1])<1.6){if(G.got>=G.coins.length){G.mode='won';keys={};msg('Merenda conquistata!',`<button class="btn" id="arcok">Continua</button>`)}else if(G.flash<=0){G.flash=2}}
+  if(Math.hypot(p.x-MC[0],p.y-MC[1])<1.6){if(G.got>=G.coins.length){G.mode='won';keys={};joyEnd();msg('Merenda conquistata!',`<button class="btn" id="arcok">Continua</button>`)}else if(G.flash<=0){G.flash=2}}
 }
-function fail(t){G.mode='caught';G.tries++;keys={};msg(t,`<button class="btn" id="arcgo">Riprova</button>`)}
+function fail(t){G.mode='caught';G.tries++;keys={};joyEnd();msg(t,`<button class="btn" id="arcgo">Riprova</button>`)}
 function msg(t,b){const m=$('#arcmsg');if(!m)return;m.innerHTML=`<div><p style="margin:0 0 12px">${t}</p>${b||''}</div>`;m.hidden=false;const f=m.querySelector('button');if(f)f.focus()}
 function go(){if(G.mode!='ready')reset();G.mode='run';$('#arcmsg').hidden=true}
 
@@ -1670,9 +1674,9 @@ function open(stage,onWin,onExit){stop();stage=Math.max(1,Math.min(5,stage));bui
   $('#ovc').innerHTML=`<h2>Fuga alla macchinetta · prova ${stage}</h2><p>Siete in classe e avete fame. Arrivate alla <b>macchinetta delle merende</b> nell'atrio senza entrare nel cono di vista dei <b>collaboratori scolastici</b>: se vi vedono, tornate in classe. ${NOTE[stage]} Nei corridoi girano anche alcuni alunni con la coppola: quando un collaboratore li vede, li riaccompagna in classe e intanto non guarda in giro. Approfittatene!</p>
   <div class="arch" id="arch" aria-live="off"></div>
   <div class="arcw"><canvas id="arcv" role="img" aria-label="Mappa dell'istituto: il cerchio giallo siete voi, i cerchi scuri con il cappello sono i collaboratori con il loro cono di vista, le figure con la coppola colorata sono gli alunni in giro, la macchinetta rossa è nell'atrio in basso."></canvas><div class="arcmsg" id="arcmsg"></div></div>
-  <div class="pad" aria-label="Comandi di movimento"><button data-k="u" aria-label="Su">↑</button><button data-k="l" aria-label="Sinistra">←</button><button data-k="d" aria-label="Giù">↓</button><button data-k="r" aria-label="Destra">→</button></div>
+  <div class="joy" id="joy" role="application" aria-label="Joystick: trascinate il pallino giallo nella direzione in cui volete andare"><div class="joyk" id="joyk"></div></div>
   <p class="arcleg"><span><i style="background:#f5c400"></i>Voi</span>${G.gs.map(g=>`<span><i style="background:${g.col};border:2px solid #24375e"></i>${g.nm}: ${GP[g.nm].d}</span>`).join('')}<span><i style="background:${CAPS[0]};border-radius:50%"></i>Alunni in giro</span><span><i style="background:#141719;border:2px solid #f5c400"></i>Merendine</span><span><i style="background:#d7261e"></i>Macchinetta</span>${G.coins.length?'<span><i style="background:#f5c400;border-radius:50%"></i>Moneta</span>':''}${G.wet.size?'<span><i style="background:#79b4de"></i>Pavimento bagnato</span>':''}</p>
-  <p style="font-size:14px;color:var(--mut)">Movimento: frecce o W A S D. Su telefono e tablet: i tasti sotto la mappa.</p>
+  <p style="font-size:14px;color:var(--mut)">Movimento: frecce o W A S D. Su telefono e tablet: trascinate il pallino giallo del joystick sotto la mappa.</p>
   <div class="acts"><button class="btn alt" id="arcx">Torna indietro</button></div>`;
   $('#ov').hidden=false;G.cv=$('#arcv');G.ctx=G.cv.getContext('2d');size();
   msg('Pronti? Il cerchio giallo siete voi.',`<button class="btn" id="arcgo">Via!</button>`);raf=requestAnimationFrame(frame)}
@@ -1685,7 +1689,14 @@ addEventListener('blur',()=>{keys={}});
 addEventListener('resize',()=>{if(active())size()});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b||!active())return;e.preventDefault();if(G.mode=='ready')go();if(G.mode=='run')press(b.dataset.k);try{b.setPointerCapture(e.pointerId)}catch(x){}});
 ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{const b=e.target.closest&&e.target.closest('[data-k]');if(b)release(b.dataset.k)}));
-document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-k]'))e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-k],#joy'))e.preventDefault()});
+/* joystick per telefono e tablet */
+const joyMove=e=>{const j=$('#joy');if(!j)return;const r=j.getBoundingClientRect(),R=r.width/2-14;let vx=e.clientX-(r.left+r.width/2),vy=e.clientY-(r.top+r.height/2);const d=Math.hypot(vx,vy);if(d>R){vx*=R/d;vy*=R/d}
+  const m=Math.min(1,d/R);joy.x=m<.18?0:vx/R;joy.y=m<.18?0:vy/R;const k=$('#joyk');if(k)k.style.transform=`translate(${vx}px,${vy}px)`};
+const joyEnd=()=>{joy.on=false;joy.x=joy.y=0;joy.id=null;const k=$('#joyk');if(k)k.style.transform=''};
+document.addEventListener('pointerdown',e=>{const j=e.target.closest('#joy');if(!j||!active())return;e.preventDefault();if(G.mode=='ready')go();if(G.mode!='run')return;joy.on=true;joy.id=e.pointerId;try{j.setPointerCapture(e.pointerId)}catch(x){}joyMove(e)});
+document.addEventListener('pointermove',e=>{if(joy.on&&e.pointerId==joy.id){e.preventDefault();joyMove(e)}},{passive:false});
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{if(joy.on&&e.pointerId==joy.id)joyEnd()}));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!G)return;
   if(b.id=='arcgo')go();
   else if(b.id=='arcx'){stop();const f=G.onExit;G=null;f&&f()}
